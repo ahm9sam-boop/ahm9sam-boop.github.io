@@ -164,6 +164,16 @@
     justify-content: space-between; gap: 10px; }
   .other[hidden] { display: none; }
   .other .sync { font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.55); }
+  .ro-line { margin: 10px 0 0; padding: 10px 14px; border-radius: 14px; font-size: 12.5px;
+    font-weight: 700; color: #f2c14e; background: rgba(242,193,78,0.10);
+    border: 1px dashed rgba(242,193,78,0.45); text-align: center; }
+  .ro-line[hidden] { display: none; }
+  .settings { margin: 22px 0 0; text-align: center; }
+  .link-btn { border: 0; background: transparent; color: rgba(255,255,255,0.40); font: inherit;
+    font-size: 11.5px; font-weight: 700; padding: 8px 10px; cursor: pointer;
+    text-decoration: underline; text-underline-offset: 3px; }
+  body.ro .sess { cursor: default; }
+  body.ro .sess .box { opacity: 0.6; }
   .week { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.09); }
   .week-head { font-size: 12.5px; font-weight: 800; color: rgba(255,255,255,0.72); margin-bottom: 8px; }
   .week-days { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -224,6 +234,7 @@
 
     <div class="banner" id="banner" hidden></div>
     <div class="other" id="otherLine" hidden><span id="otherText"></span><span class="sync" id="syncState"></span></div>
+    <div class="ro-line" id="roLine" hidden></div>
 
     <section class="today">
       <div class="today-head">
@@ -721,7 +732,12 @@
       <p class="note">علّم على كل محاضرة خلصتها عشان تعرف وصلت لفين. كل اسم ليه تقديمه وملاحظاته لوحده.</p>
       <div class="actions">
         <a class="btn primary" href="Study-Schedule-13-22-Dec.xlsx" download>نزّل الجدول Excel</a>
+        <a class="btn" href="Study-Schedule-13-22-Dec-A4.pdf" download>نسخة A4 PDF</a>
+        <a class="btn" href="Study-Schedule-13-22-Dec-poster.png" download>صورة الجدول</a>
         <button type="button" class="btn" id="reset">مسح تقدم الاسم الحالي</button>
+      </div>
+      <div class="settings">
+        <button type="button" class="link-btn" id="changeName">تغيير الاسم</button>
       </div>
     </footer>
   </div>
@@ -740,7 +756,7 @@
   <div class="gate" id="gate" hidden>
     <div class="gate-box">
       <h2>انت مين؟</h2>
-      <p>اختار اسمك عشان التقدم والملاحظات والتذكيرات تتحفظ لوحدك على الجهاز ده.</p>
+      <p>اختار اسمك. الاختيار بيتثبت على الجهاز ده، وتقدر تغيّره بعدين من آخر الصفحة.</p>
       <button type="button" class="gate-btn pick" data-profile="samy">أحمد سامي</button>
       <button type="button" class="gate-btn pick" data-profile="nabil">أحمد نبيل</button>
     </div>
@@ -752,6 +768,7 @@
   var DAYS = [{i:1,iso:'2026-12-13',day:'الأحد',date:'١٣ ديسمبر',subject:'فسيولوجي',n:3},{i:2,iso:'2026-12-14',day:'الاتنين',date:'١٤ ديسمبر',subject:'فسيولوجي',n:4},{i:3,iso:'2026-12-15',day:'التلات',date:'١٥ ديسمبر',subject:'إنتاج',n:3},{i:4,iso:'2026-12-16',day:'الأربع',date:'١٦ ديسمبر',subject:'إنتاج',n:4},{i:5,iso:'2026-12-17',day:'الخميس',date:'١٧ ديسمبر',subject:'سلوكيات',n:3},{i:6,iso:'2026-12-18',day:'الجمعة',date:'١٨ ديسمبر',subject:'سلوكيات',n:4},{i:7,iso:'2026-12-19',day:'السبت',date:'١٩ ديسمبر',subject:'بايو',n:3},{i:8,iso:'2026-12-20',day:'الأحد',date:'٢٠ ديسمبر',subject:'بايو',n:4},{i:9,iso:'2026-12-21',day:'الاتنين',date:'٢١ ديسمبر',subject:'إقتصاد',n:3},{i:10,iso:'2026-12-22',day:'التلات',date:'٢٢ ديسمبر',subject:'إقتصاد',n:4}];
   var ARD = '٠١٢٣٤٥٦٧٨٩';
   var PROFILE_KEY = 'ahmed-study:profile';
+  var ME_KEY = 'ahmed-study:me';
   var NOTIFY_KEY = 'ahmed-study:notify';
   var NAMES = { samy: 'أحمد سامي', nabil: 'أحمد نبيل' };
 
@@ -765,9 +782,11 @@
   }
   function save(p, s) { try { localStorage.setItem(sKey(p), JSON.stringify(s)); } catch (e) {} }
 
-  var profile = null;
-  try { profile = localStorage.getItem(PROFILE_KEY); } catch (e) {}
-  if (profile !== 'samy' && profile !== 'nabil') profile = null;
+  var me = null;
+  try { me = localStorage.getItem(ME_KEY); } catch (e) {}
+  if (me !== 'samy' && me !== 'nabil') me = null;
+
+  var profile = me;
 
   var state = profile ? load(profile) : { ticks: {}, notes: {}, remind: {}, when: {} };
   var notifyOn = false;
@@ -777,6 +796,27 @@
   var timers = [];
 
   function persist() { if (profile) save(profile, state); }
+
+  function isRO() { return !!me && !!profile && profile !== me; }
+
+  function renderRO() {
+    var ro = isRO();
+    document.body.classList.toggle('ro', ro);
+    var line = document.getElementById('roLine');
+    if (line) {
+      if (ro) {
+        line.textContent = 'بتشوف تقدم ' + NAMES[profile] + ' بس، مش بتقدر تغيّر فيه';
+        line.hidden = false;
+      } else { line.hidden = true; }
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('.note-btn, .rem-btn, #reset, .switch'), function (el) {
+      el.hidden = ro;
+    });
+    if (ro) {
+      document.querySelectorAll('.note-edit, .rem-edit').forEach(function (e) { e.hidden = true; });
+      timers.forEach(clearTimeout); timers = [];
+    }
+  }
 
   // ---------- render ----------
   function render() {
@@ -821,6 +861,7 @@
     document.querySelectorAll('.who-btn').forEach(function (b) {
       b.classList.toggle('active', b.getAttribute('data-profile') === profile);
     });
+    renderRO();
     var nameEl = document.getElementById('todayName');
     if (nameEl) nameEl.textContent = profile ? NAMES[profile] : '—';
     renderToday();
@@ -934,7 +975,7 @@
 
   function scheduleReminders() {
     timers.forEach(clearTimeout); timers = [];
-    if (!notifyOn) return;
+    if (!notifyOn || isRO()) return;
     var iso = todayISO();
     var card = cardFor(iso);
     if (!card) return;
@@ -1222,7 +1263,7 @@
   }
 
   function pushMine() {
-    if (!DB || !profile) return;
+    if (!DB || !profile || profile !== me) return;
     state.updated = Date.now();
     persist();
     var row = [{ name: profile, data: { ticks: state.ticks, notes: state.notes, updated: state.updated } }];
@@ -1256,7 +1297,7 @@
           state.updated = mine.updated;
           persist();
           render();
-        } else if (profile && (!mine || !mine.updated || (state.updated || 0) > mine.updated)) {
+        } else if (me && profile === me && (!mine || !mine.updated || (state.updated || 0) > mine.updated)) {
           queuePush();
         }
         renderOther();
@@ -1268,6 +1309,7 @@
   // ---------- wire up ----------
   buttons.forEach(function (btn) {
     btn.addEventListener('click', function () {
+      if (isRO()) return;
       var id = btn.getAttribute('data-id');
       if (state.ticks[id]) { delete state.ticks[id]; delete state.when[id]; }
       else { state.ticks[id] = true; state.when[id] = Date.now(); }
@@ -1277,6 +1319,7 @@
 
   document.querySelectorAll('.note-btn').forEach(function (b) {
     b.addEventListener('click', function () {
+      if (isRO()) return;
       var id = b.getAttribute('data-id');
       var ed = document.querySelector('.note-edit[data-id="' + id + '"]');
       var ta = ed.querySelector('textarea');
@@ -1287,6 +1330,7 @@
 
   document.querySelectorAll('.save-note').forEach(function (b) {
     b.addEventListener('click', function () {
+      if (isRO()) return;
       var id = b.getAttribute('data-id');
       var ed = document.querySelector('.note-edit[data-id="' + id + '"]');
       var ta = ed.querySelector('textarea');
@@ -1298,6 +1342,7 @@
 
   document.querySelectorAll('.rem-btn').forEach(function (b) {
     b.addEventListener('click', function () {
+      if (isRO()) return;
       var id = b.getAttribute('data-id');
       var ed = document.querySelector('.rem-edit[data-id="' + id + '"]');
       var inp = ed.querySelector('input');
@@ -1308,6 +1353,7 @@
 
   document.querySelectorAll('.save-rem').forEach(function (b) {
     b.addEventListener('click', function () {
+      if (isRO()) return;
       var id = b.getAttribute('data-id');
       var ed = document.querySelector('.rem-edit[data-id="' + id + '"]');
       var v = ed.querySelector('input').value;
@@ -1331,12 +1377,28 @@
   var gate = document.getElementById('gate');
   document.querySelectorAll('.gate-btn.pick').forEach(function (b) {
     b.addEventListener('click', function () {
-      profile = b.getAttribute('data-profile');
-      try { localStorage.setItem(PROFILE_KEY, profile); } catch (e) {}
-      state = load(profile);
+      var p = b.getAttribute('data-profile');
+      me = p;
+      try { localStorage.setItem(ME_KEY, p); } catch (e) {}
+      profile = p;
+      try { localStorage.setItem(PROFILE_KEY, p); } catch (e) {}
+      state = load(p);
       gate.hidden = true;
       render(); pullAll();
     });
+  });
+
+  var changeName = document.getElementById('changeName');
+  if (changeName) changeName.addEventListener('click', function () {
+    if (!confirm('هتغيّر اسم الجهاز ده؟ التقدم المحفوظ هنا مش هيتمسح.')) return;
+    me = null;
+    try { localStorage.removeItem(ME_KEY); } catch (e) {}
+    profile = null;
+    try { localStorage.removeItem(PROFILE_KEY); } catch (e) {}
+    state = { ticks: {}, notes: {}, remind: {}, when: {} };
+    document.querySelectorAll('.note-edit, .rem-edit').forEach(function (e) { e.hidden = true; });
+    render();
+    gate.hidden = false;
   });
 
   var shareBtn = document.getElementById('shareBtn');
@@ -1353,14 +1415,14 @@
 
   var reset = document.getElementById('reset');
   if (reset) reset.addEventListener('click', function () {
-    if (!profile) return;
+    if (!profile || isRO()) return;
     if (confirm('تمسح كل التقدم والملاحظات لـ' + NAMES[profile] + '؟')) {
       state = { ticks: {}, notes: {}, remind: {}, when: {} };
       persist(); render(); queuePush();
     }
   });
 
-  if (!profile) { gate.hidden = false; }
+  if (!me || !profile) { gate.hidden = false; }
   setNotifySwitch();
   if (document.fonts && document.fonts.load) {
     document.fonts.load('900 40px Cairo').catch(function () {});
