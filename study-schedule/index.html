@@ -158,6 +158,13 @@
     background: rgba(255,255,255,0.10); }
   .subj-fill { height: 100%; border-radius: 999px; }
   .subj-count { flex: 0 0 auto; font-weight: 800; color: rgba(255,255,255,0.66); font-size: 11.5px; }
+  .week { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.09); }
+  .week-head { font-size: 12.5px; font-weight: 800; color: rgba(255,255,255,0.72); margin-bottom: 8px; }
+  .week-days { display: flex; flex-wrap: wrap; gap: 6px; }
+  .week-chip { font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.8);
+    background: rgba(11,27,63,0.5); border: 1px solid rgba(242,193,78,0.20);
+    border-radius: 999px; padding: 5px 9px; }
+  .week-chip b { color: #f2c14e; font-weight: 800; }
   .share-btn { width: 100%; margin-top: 15px; }
   .warn { margin: 14px 0 0; padding: 12px 14px; border-radius: 14px; font-size: 13px; line-height: 1.6;
     background: rgba(217,138,155,0.14); border: 1px solid rgba(217,138,155,0.45); color: #f6dbe1; }
@@ -235,6 +242,7 @@
         <div class="stat"><b id="weekVal">٠</b><span>آخر ٧ أيام</span></div>
       </div>
       <div class="subj" id="subjList"></div>
+      <div class="week" id="weekCard"></div>
       <button type="button" class="btn share-btn" id="shareBtn">شارك تقدمك</button>
     </section>
 
@@ -1064,6 +1072,25 @@
         '<span class="subj-track"><span class="subj-fill" style="width:' + pct + '%;background:' + col + '"></span></span>' +
         '<span class="subj-count">' + ar(v.done) + ' من ' + ar(v.total) + '</span></div>';
     }).join('');
+
+    var wk = document.getElementById('weekCard');
+    if (wk) {
+      var isoW = todayISO();
+      var todayMs = new Date(isoW).getTime();
+      var cutMs = todayMs - 6 * 86400000;
+      var inWeek = DAYS.filter(function (d) {
+        var t = new Date(d.iso).getTime();
+        return t >= cutMs && t <= todayMs;
+      });
+      if (inWeek.length) {
+        wk.innerHTML = '<div class="week-head">ملخص الأسبوع</div><div class="week-days">' +
+          inWeek.map(function (d) {
+            return '<span class="week-chip"><b>' + d.day + '</b> ' + ar(st.perDay[d.i]) + '/' + ar(d.n) + '</span>';
+          }).join('') + '</div>';
+      } else {
+        wk.innerHTML = '<div class="week-head">ملخص الأسبوع</div><p class="hint">مفيش أيام من الجدول في آخر ٧ أيام.</p>';
+      }
+    }
 
     var warn = document.getElementById('warn');
     if (st.missed.length) {
