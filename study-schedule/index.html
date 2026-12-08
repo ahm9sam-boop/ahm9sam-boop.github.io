@@ -139,6 +139,39 @@
   .btn.primary { background: linear-gradient(180deg, #f7d98b, #f2c14e); border-color: transparent; color: #0b1b3f; }
   .btn:active { opacity: .85; }
 
+
+  .stats { margin-top: 14px; border-radius: 18px; padding: 15px 16px 14px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.075), rgba(255,255,255,0.04));
+    border: 1px solid rgba(242,193,78,0.20);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 10px 24px rgba(0,0,0,0.24); }
+  .stats h2 { margin: 0 0 12px; font-size: 15px; font-weight: 900; }
+  .stat-row { display: flex; gap: 8px; }
+  .stat { flex: 1 1 0; text-align: center; padding: 10px 6px; border-radius: 14px;
+    background: rgba(11,27,63,0.45); border: 1px solid rgba(242,193,78,0.16); }
+  .stat b { display: block; font-size: 21px; font-weight: 900; color: #f2c14e; line-height: 1.1; }
+  .stat span { display: block; margin-top: 4px; font-size: 10.5px; font-weight: 700;
+    color: rgba(255,255,255,0.62); }
+  .subj { margin-top: 14px; display: flex; flex-direction: column; gap: 9px; }
+  .subj-row { display: flex; align-items: center; gap: 10px; font-size: 12.5px; }
+  .subj-name { flex: 0 0 74px; font-weight: 800; color: rgba(255,255,255,0.88); }
+  .subj-track { flex: 1 1 auto; height: 7px; border-radius: 999px; overflow: hidden;
+    background: rgba(255,255,255,0.10); }
+  .subj-fill { height: 100%; border-radius: 999px; }
+  .subj-count { flex: 0 0 auto; font-weight: 800; color: rgba(255,255,255,0.66); font-size: 11.5px; }
+  .share-btn { width: 100%; margin-top: 15px; }
+  .warn { margin: 14px 0 0; padding: 12px 14px; border-radius: 14px; font-size: 13px; line-height: 1.6;
+    background: rgba(217,138,155,0.14); border: 1px solid rgba(217,138,155,0.45); color: #f6dbe1; }
+  .warn b { color: #ffd0da; }
+  .sheet { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center;
+    padding: 18px; background: rgba(6,14,32,0.9); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .sheet[hidden] { display: none; }
+  .sheet-box { width: 100%; max-width: 360px; border-radius: 20px; padding: 16px;
+    background: linear-gradient(180deg, #16294f, #0e1c3c); border: 1px solid rgba(242,193,78,0.35);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.45); text-align: center; }
+  .sheet-box img { width: 100%; height: auto; border-radius: 14px; display: block; }
+  .sheet-actions { display: flex; gap: 8px; margin-top: 12px; }
+  .sheet-actions .btn { font-size: 12.5px; padding: 11px 10px; }
+
   .gate { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center;
     padding: 22px; background: rgba(6,14,32,0.86); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
   .gate[hidden] { display: none; }
@@ -190,6 +223,19 @@
         <span>تذكير الجلسات</span>
       </label>
       <p class="hint" id="notifyHint"></p>
+    </section>
+
+    <div class="warn" id="warn" hidden></div>
+
+    <section class="stats">
+      <h2>تقدمك</h2>
+      <div class="stat-row">
+        <div class="stat"><b id="streakVal">٠</b><span>أيام متواصلة</span></div>
+        <div class="stat"><b id="doneVal">٠</b><span>جلسة خلصتها</span></div>
+        <div class="stat"><b id="weekVal">٠</b><span>آخر ٧ أيام</span></div>
+      </div>
+      <div class="subj" id="subjList"></div>
+      <button type="button" class="btn share-btn" id="shareBtn">شارك تقدمك</button>
     </section>
 
     <main>
@@ -665,6 +711,17 @@
     </footer>
   </div>
 
+
+  <div class="sheet" id="shareSheet" hidden>
+    <div class="sheet-box">
+      <img id="shareImg" alt="تقدمك في جدول المذاكرة">
+      <div class="sheet-actions">
+        <a class="btn primary" id="shareSave" download="study-progress.png">حفظ الصورة</a>
+        <button type="button" class="btn" id="shareClose">قفل</button>
+      </div>
+    </div>
+  </div>
+
   <div class="gate" id="gate" hidden>
     <div class="gate-box">
       <h2>انت مين؟</h2>
@@ -677,6 +734,7 @@
 <script>
 (function () {
   var TOTAL = 35;
+  var DAYS = [{i:1,iso:'2026-12-13',day:'الأحد',date:'١٣ ديسمبر',subject:'فسيولوجي',n:3},{i:2,iso:'2026-12-14',day:'الاتنين',date:'١٤ ديسمبر',subject:'فسيولوجي',n:4},{i:3,iso:'2026-12-15',day:'التلات',date:'١٥ ديسمبر',subject:'إنتاج',n:3},{i:4,iso:'2026-12-16',day:'الأربع',date:'١٦ ديسمبر',subject:'إنتاج',n:4},{i:5,iso:'2026-12-17',day:'الخميس',date:'١٧ ديسمبر',subject:'سلوكيات',n:3},{i:6,iso:'2026-12-18',day:'الجمعة',date:'١٨ ديسمبر',subject:'سلوكيات',n:4},{i:7,iso:'2026-12-19',day:'السبت',date:'١٩ ديسمبر',subject:'بايو',n:3},{i:8,iso:'2026-12-20',day:'الأحد',date:'٢٠ ديسمبر',subject:'بايو',n:4},{i:9,iso:'2026-12-21',day:'الاتنين',date:'٢١ ديسمبر',subject:'إقتصاد',n:3},{i:10,iso:'2026-12-22',day:'التلات',date:'٢٢ ديسمبر',subject:'إقتصاد',n:4}];
   var ARD = '٠١٢٣٤٥٦٧٨٩';
   var PROFILE_KEY = 'ahmed-study:profile';
   var NOTIFY_KEY = 'ahmed-study:notify';
@@ -687,7 +745,7 @@
   function load(p) {
     var s = {};
     try { s = JSON.parse(localStorage.getItem(sKey(p)) || '{}'); } catch (e) { s = {}; }
-    s.ticks = s.ticks || {}; s.notes = s.notes || {}; s.remind = s.remind || {};
+    s.ticks = s.ticks || {}; s.notes = s.notes || {}; s.remind = s.remind || {}; s.when = s.when || {};
     return s;
   }
   function save(p, s) { try { localStorage.setItem(sKey(p), JSON.stringify(s)); } catch (e) {} }
@@ -696,7 +754,7 @@
   try { profile = localStorage.getItem(PROFILE_KEY); } catch (e) {}
   if (profile !== 'samy' && profile !== 'nabil') profile = null;
 
-  var state = profile ? load(profile) : { ticks: {}, notes: {}, remind: {} };
+  var state = profile ? load(profile) : { ticks: {}, notes: {}, remind: {}, when: {} };
   var notifyOn = false;
   try { notifyOn = localStorage.getItem(NOTIFY_KEY) === '1'; } catch (e) {}
 
@@ -751,6 +809,7 @@
     var nameEl = document.getElementById('todayName');
     if (nameEl) nameEl.textContent = profile ? NAMES[profile] : '—';
     renderToday();
+    renderStats();
     renderBanner();
     scheduleReminders();
   }
@@ -888,7 +947,16 @@
   }
 
   function setNotifySwitch() {
-    var sw = document.getElementById('notifyToggle');
+    var shareBtn = document.getElementById('shareBtn');
+  if (shareBtn) shareBtn.addEventListener('click', function () {
+    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(openShare); } else { openShare(); }
+  });
+  var shareClose = document.getElementById('shareClose');
+  if (shareClose) shareClose.addEventListener('click', function () {
+    document.getElementById('shareSheet').hidden = true;
+  });
+
+  var sw = document.getElementById('notifyToggle');
     if (sw) sw.checked = !!notifyOn;
     var hint = document.getElementById('notifyHint');
     if (!hint) return;
@@ -927,11 +995,158 @@
     } catch (e) { done('denied'); }
   }
 
+
+  // ---------- stats ----------
+  function dayIds(d) {
+    var out = [];
+    for (var k = 1; k <= d.n; k++) out.push('d' + d.i + 's' + k);
+    return out;
+  }
+
+  function computeStats() {
+    var perDay = {}, perSub = {}, done = 0;
+    DAYS.forEach(function (d) {
+      perSub[d.subject] = perSub[d.subject] || { done: 0, total: 0 };
+      perSub[d.subject].total += d.n;
+      var n = 0;
+      dayIds(d).forEach(function (id) {
+        if (state.ticks[id]) { n++; perSub[d.subject].done++; done++; }
+      });
+      perDay[d.i] = n;
+    });
+
+    var iso = todayISO();
+    var doneDays = DAYS.filter(function (d) { return perDay[d.i] > 0; })
+      .map(function (d) { return d.iso; }).sort();
+    var streak = 0;
+    if (doneDays.length) {
+      var lastMs = new Date(doneDays[doneDays.length - 1]).getTime();
+      var todayMs = new Date(iso).getTime();
+      if (Math.round((todayMs - lastMs) / 86400000) <= 1) {
+        streak = 1;
+        for (var k = doneDays.length - 1; k > 0; k--) {
+          var a = new Date(doneDays[k]).getTime(), b = new Date(doneDays[k - 1]).getTime();
+          if (Math.round((a - b) / 86400000) === 1) streak++; else break;
+        }
+      }
+    }
+
+    var cutoff = Date.now() - 7 * 86400000;
+    var week = 0;
+    DAYS.forEach(function (d) {
+      dayIds(d).forEach(function (id) {
+        if (!state.ticks[id]) return;
+        var w = state.when[id];
+        if (w) { if (w >= cutoff) week++; }
+        else if (new Date(d.iso).getTime() >= cutoff) week++;
+      });
+    });
+
+    var missed = DAYS.filter(function (d) { return d.iso < iso && perDay[d.i] === 0; });
+
+    return { done: done, perDay: perDay, perSub: perSub, streak: streak, week: week, missed: missed };
+  }
+
+  function renderStats() {
+    var st = computeStats();
+    var s = document.getElementById('streakVal');
+    if (!s) return;
+    s.textContent = ar(st.streak);
+    document.getElementById('doneVal').textContent = ar(st.done);
+    document.getElementById('weekVal').textContent = ar(st.week);
+
+    var list = document.getElementById('subjList');
+    list.innerHTML = Object.keys(st.perSub).map(function (name) {
+      var v = st.perSub[name];
+      var pct = v.total ? Math.round((v.done / v.total) * 100) : 0;
+      var col = SUBJECT_COLORS[name] || '#f2c14e';
+      return '<div class="subj-row"><span class="subj-name">' + name + '</span>' +
+        '<span class="subj-track"><span class="subj-fill" style="width:' + pct + '%;background:' + col + '"></span></span>' +
+        '<span class="subj-count">' + ar(v.done) + ' من ' + ar(v.total) + '</span></div>';
+    }).join('');
+
+    var warn = document.getElementById('warn');
+    if (st.missed.length) {
+      var m = st.missed[st.missed.length - 1];
+      warn.innerHTML = 'فات <b>' + m.day + ' ' + m.date + '</b> من غير ما تعلّم على أي جلسة. تحب تبدأ من الجلسة الجاية؟';
+      warn.hidden = false;
+    } else {
+      warn.hidden = true;
+      warn.innerHTML = '';
+    }
+  }
+
+  var SUBJECT_COLORS = {'فسيولوجي':'#6E9BD6','إنتاج':'#D9A05B','سلوكيات':'#7FB07A','بايو':'#A98FD1','إقتصاد':'#D98A9B'};
+
+  // ---------- share image ----------
+  function buildShareCanvas() {
+    var st = computeStats();
+    var c = document.createElement('canvas');
+    c.width = 1080; c.height = 1350;
+    var x = c.getContext('2d');
+    var g = x.createLinearGradient(0, 0, 700, 1350);
+    g.addColorStop(0, '#0b1b3f'); g.addColorStop(0.5, '#12275c'); g.addColorStop(1, '#0b1b3f');
+    x.fillStyle = g; x.fillRect(0, 0, 1080, 1350);
+    x.strokeStyle = 'rgba(242,193,78,0.55)'; x.lineWidth = 4;
+    x.strokeRect(40, 40, 1000, 1270);
+    x.direction = 'rtl'; x.textAlign = 'center';
+    x.fillStyle = '#f2c14e';
+    x.font = '800 34px Cairo, sans-serif';
+    x.fillText('جدول مذاكرة ١٣ - ٢٢ ديسمبر', 540, 140);
+    x.fillStyle = '#ffffff';
+    x.font = '900 76px Cairo, sans-serif';
+    x.fillText(NAMES[profile] || '', 540, 250);
+    var pct = Math.round((st.done / TOTAL) * 100);
+    x.fillStyle = 'rgba(255,255,255,0.14)';
+    x.fillRect(120, 320, 840, 34);
+    var fg = x.createLinearGradient(960, 0, 120, 0);
+    fg.addColorStop(0, '#f7d98b'); fg.addColorStop(1, '#f2c14e');
+    x.fillStyle = fg;
+    x.fillRect(960 - 840 * (pct / 100), 320, 840 * (pct / 100), 34);
+    x.fillStyle = '#f2c14e';
+    x.font = '900 150px Cairo, sans-serif';
+    x.fillText(ar(st.done) + ' من ' + ar(TOTAL), 540, 570);
+    x.fillStyle = 'rgba(255,255,255,0.75)';
+    x.font = '700 40px Cairo, sans-serif';
+    x.fillText('محاضرة خلصتها · ' + ar(pct) + '٪', 540, 640);
+    x.fillStyle = '#ffffff';
+    x.font = '900 96px Cairo, sans-serif';
+    x.fillText(ar(st.streak), 540, 810);
+    x.fillStyle = 'rgba(255,255,255,0.7)';
+    x.font = '700 38px Cairo, sans-serif';
+    x.fillText('أيام متواصلة', 540, 870);
+    var subs = Object.keys(st.perSub);
+    x.font = '700 36px Cairo, sans-serif';
+    subs.forEach(function (name, i) {
+      var v = st.perSub[name];
+      var y = 960 + i * 62;
+      x.textAlign = 'right'; x.fillStyle = 'rgba(255,255,255,0.86)';
+      x.fillText(name, 900, y);
+      x.textAlign = 'left'; x.fillStyle = SUBJECT_COLORS[name] || '#f2c14e';
+      x.fillText(ar(v.done) + ' من ' + ar(v.total), 180, y);
+      x.textAlign = 'center';
+    });
+    x.fillStyle = 'rgba(242,193,78,0.8)';
+    x.font = '700 28px Cairo, sans-serif';
+    x.fillText('ahm9sam-boop.github.io/study-schedule', 540, 1270);
+    return c;
+  }
+
+  function openShare() {
+    var c = buildShareCanvas();
+    var url = c.toDataURL('image/png');
+    var img = document.getElementById('shareImg');
+    img.src = url;
+    document.getElementById('shareSave').href = url;
+    document.getElementById('shareSheet').hidden = false;
+  }
+
   // ---------- wire up ----------
   buttons.forEach(function (btn) {
     btn.addEventListener('click', function () {
       var id = btn.getAttribute('data-id');
-      if (state.ticks[id]) delete state.ticks[id]; else state.ticks[id] = true;
+      if (state.ticks[id]) { delete state.ticks[id]; delete state.when[id]; }
+      else { state.ticks[id] = true; state.when[id] = Date.now(); }
       persist(); render();
     });
   });
@@ -1000,6 +1215,15 @@
     });
   });
 
+  var shareBtn = document.getElementById('shareBtn');
+  if (shareBtn) shareBtn.addEventListener('click', function () {
+    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(openShare); } else { openShare(); }
+  });
+  var shareClose = document.getElementById('shareClose');
+  if (shareClose) shareClose.addEventListener('click', function () {
+    document.getElementById('shareSheet').hidden = true;
+  });
+
   var sw = document.getElementById('notifyToggle');
   if (sw) sw.addEventListener('change', function () { enableNotify(sw.checked); });
 
@@ -1007,13 +1231,18 @@
   if (reset) reset.addEventListener('click', function () {
     if (!profile) return;
     if (confirm('تمسح كل التقدم والملاحظات لـ' + NAMES[profile] + '؟')) {
-      state = { ticks: {}, notes: {}, remind: {} };
+      state = { ticks: {}, notes: {}, remind: {}, when: {} };
       persist(); render();
     }
   });
 
   if (!profile) { gate.hidden = false; }
   setNotifySwitch();
+  if (document.fonts && document.fonts.load) {
+    document.fonts.load('900 40px Cairo').catch(function () {});
+    document.fonts.load('700 40px Cairo').catch(function () {});
+    document.fonts.load('800 40px Cairo').catch(function () {});
+  }
   render();
   setInterval(function () { renderBanner(); }, 60000);
 })();
