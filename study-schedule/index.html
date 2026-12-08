@@ -158,6 +158,12 @@
     background: rgba(255,255,255,0.10); }
   .subj-fill { height: 100%; border-radius: 999px; }
   .subj-count { flex: 0 0 auto; font-weight: 800; color: rgba(255,255,255,0.66); font-size: 11.5px; }
+  .other { margin: 14px 0 0; padding: 12px 14px; border-radius: 14px; font-size: 13px;
+    font-weight: 800; color: #f7e6bd; background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(242,193,78,0.22); display: flex; align-items: center;
+    justify-content: space-between; gap: 10px; }
+  .other[hidden] { display: none; }
+  .other .sync { font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.55); }
   .week { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.09); }
   .week-head { font-size: 12.5px; font-weight: 800; color: rgba(255,255,255,0.72); margin-bottom: 8px; }
   .week-days { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -217,6 +223,7 @@
     </header>
 
     <div class="banner" id="banner" hidden></div>
+    <div class="other" id="otherLine" hidden><span id="otherText"></span><span class="sync" id="syncState"></span></div>
 
     <section class="today">
       <div class="today-head">
@@ -1168,13 +1175,97 @@
     document.getElementById('shareSheet').hidden = false;
   }
 
+
+  // ---------- shared progress (Supabase REST) ----------
+  var DB = 'https://mlwnberuvlhbfjiciruk.supabase.co/rest/v1/progress';
+  var KEY = 'sb_publishable_P5inmIqy4t_uU_hPd6ar4w_MmJDWZ2d';
+  var OTHER = { samy: 'nabil', nabil: 'samy' };
+  var remote = null;
+  var pushTimer = null;
+  var busy = false;
+
+  function dbHeaders() {
+    return {
+      'apikey': KEY,
+      'Authorization': 'Bearer ' + KEY,
+      'Content-Type': 'application/json',
+      'Prefer': 'resolution=merge-duplicates,return=minimal'
+    };
+  }
+
+  function setSync(ok) {
+    var el = document.getElementById('syncState');
+    if (!el) return;
+    if (!DB) { el.textContent = ''; return; }
+    el.textContent = ok ? 'متزامن' : 'مش متصل — هيتم التزامن لما النت يرجع';
+  }
+
+  function countDone(entry) {
+    if (!entry || !entry.ticks) return 0;
+    var n = 0;
+    for (var k in entry.ticks) if (entry.ticks[k]) n++;
+    return n;
+  }
+
+  function renderOther() {
+    var line = document.getElementById('otherLine');
+    var txt = document.getElementById('otherText');
+    if (!line || !txt) return;
+    var otherKey = OTHER[profile];
+    if (!DB || !remote || !remote[otherKey]) { line.hidden = true; return; }
+    txt.textContent = NAMES[otherKey] + ': ' + ar(countDone(remote[otherKey])) + ' من ' + ar(TOTAL) + ' محاضرة';
+    line.hidden = false;
+  }
+
+  function pushMine() {
+    if (!DB || !profile) return;
+    state.updated = Date.now();
+    persist();
+    var row = [{ name: profile, data: { ticks: state.ticks, notes: state.notes, updated: state.updated } }];
+    fetch(DB, { method: 'POST', headers: dbHeaders(), body: JSON.stringify(row) })
+      .then(function (r) { setSync(r.ok); })
+      .catch(function () { setSync(false); });
+  }
+
+  function queuePush() {
+    if (!DB) return;
+    clearTimeout(pushTimer);
+    pushTimer = setTimeout(pushMine, 800);
+  }
+
+  function pullAll() {
+    if (!DB || busy) return;
+    busy = true;
+    fetch(DB + '?select=name,data', { headers: dbHeaders() })
+      .then(function (r) { if (!r.ok) throw new Error('bad'); return r.json(); })
+      .then(function (rows) {
+        var map = {};
+        (rows || []).forEach(function (row) {
+          if (row && row.name && row.data) map[row.name] = row.data;
+        });
+        remote = map;
+        setSync(true);
+        var mine = remote[profile];
+        if (mine && mine.updated && mine.updated > (state.updated || 0)) {
+          state.ticks = mine.ticks || {};
+          state.notes = mine.notes || {};
+          state.updated = mine.updated;
+          persist();
+          render();
+        }
+        renderOther();
+      })
+      .catch(function () { setSync(false); })
+      .then(function () { busy = false; });
+  }
+
   // ---------- wire up ----------
   buttons.forEach(function (btn) {
     btn.addEventListener('click', function () {
       var id = btn.getAttribute('data-id');
       if (state.ticks[id]) { delete state.ticks[id]; delete state.when[id]; }
       else { state.ticks[id] = true; state.when[id] = Date.now(); }
-      persist(); render();
+      persist(); render(); queuePush();
     });
   });
 
@@ -1195,7 +1286,7 @@
       var ta = ed.querySelector('textarea');
       var text = ta.value.trim();
       if (text) state.notes[id] = text; else delete state.notes[id];
-      persist(); ed.hidden = true; render();
+      persist(); ed.hidden = true; render(); queuePush();
     });
   });
 
@@ -1227,7 +1318,7 @@
       try { localStorage.setItem(PROFILE_KEY, p); } catch (e) {}
       state = load(p);
       document.querySelectorAll('.note-edit, .rem-edit').forEach(function (e) { e.hidden = true; });
-      render();
+      render(); pullAll();
     });
   });
 
@@ -1238,7 +1329,7 @@
       try { localStorage.setItem(PROFILE_KEY, profile); } catch (e) {}
       state = load(profile);
       gate.hidden = true;
-      render();
+      render(); pullAll();
     });
   });
 
@@ -1259,7 +1350,7 @@
     if (!profile) return;
     if (confirm('تمسح كل التقدم والملاحظات لـ' + NAMES[profile] + '؟')) {
       state = { ticks: {}, notes: {}, remind: {}, when: {} };
-      persist(); render();
+      persist(); render(); queuePush();
     }
   });
 
@@ -1271,6 +1362,10 @@
     document.fonts.load('800 40px Cairo').catch(function () {});
   }
   render();
+  pullAll();
+  window.addEventListener('online', function () { pullAll(); queuePush(); });
+  setInterval(function () { if (!document.hidden) pullAll(); }, 30000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) pullAll(); });
   setInterval(function () { renderBanner(); }, 60000);
 })();
 </script>
