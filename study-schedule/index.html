@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1b3f">
+<title>جدول مذاكرة ١٣ - ٢٢ ديسمبر</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<title>جدول مذاكرة ١٣ - ٢٢ ديسمبر</title>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; padding: 0; background: #0b1b3f; }
@@ -21,7 +21,7 @@
   }
   .wrap { max-width: 560px; margin: 0 auto; padding: 0 14px 44px; }
 
-  .bar-top { position: sticky; top: 0; z-index: 10; background: rgba(11,27,63,0.92);
+  .bar-top { position: sticky; top: 0; z-index: 10; background: rgba(11,27,63,0.93);
     backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
     padding: 12px 2px 10px; border-bottom: 1px solid rgba(242,193,78,0.18); }
   .progress-head { display: flex; align-items: baseline; justify-content: space-between;
@@ -32,7 +32,7 @@
   .fill { height: 100%; width: 0; border-radius: 999px;
     background: linear-gradient(90deg, #f7d98b, #f2c14e); transition: width .25s ease; }
 
-  .head { padding: 24px 2px 4px; text-align: center; }
+  .head { padding: 22px 2px 4px; text-align: center; }
   .pills { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
   .pill { font-size: 12.5px; font-weight: 800; border-radius: 999px; padding: 6px 14px; white-space: nowrap; }
   .pill.gold { background: linear-gradient(180deg, #f7d98b, #f2c14e); color: #0b1b3f; }
@@ -40,7 +40,39 @@
   .head h1 { font-size: 31px; line-height: 1.16; margin: 16px 0 0; font-weight: 900; letter-spacing: -0.3px; }
   .head .sub { margin: 10px 0 0; font-size: 14px; font-weight: 700; color: #f2c14e; }
 
-  main { margin-top: 20px; }
+  .who { display: inline-flex; margin-top: 16px; padding: 4px; gap: 4px; border-radius: 999px;
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(242,193,78,0.22); }
+  .who-btn { border: 0; background: transparent; color: rgba(255,255,255,0.72); font: inherit;
+    font-size: 12.5px; font-weight: 800; padding: 7px 14px; border-radius: 999px; cursor: pointer; }
+  .who-btn.active { background: linear-gradient(180deg, #f7d98b, #f2c14e); color: #0b1b3f; }
+
+  .banner { margin: 16px 0 0; padding: 12px 14px; border-radius: 14px; font-size: 13px; line-height: 1.6;
+    background: rgba(242,193,78,0.12); border: 1px solid rgba(242,193,78,0.4); color: #f7e6bd; }
+  .banner b { color: #f2c14e; }
+
+  .today { margin-top: 18px; border-radius: 18px; padding: 15px 16px 13px;
+    background: linear-gradient(180deg, rgba(242,193,78,0.16), rgba(242,193,78,0.06));
+    border: 1px solid rgba(242,193,78,0.42);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.10), 0 10px 24px rgba(0,0,0,0.25); }
+  .today-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .today-head h2 { margin: 0; font-size: 16px; font-weight: 900; }
+  .today-name { font-size: 12px; font-weight: 800; color: #0b1b3f; background: #f2c14e;
+    border-radius: 999px; padding: 4px 10px; }
+  .today-body { margin-top: 10px; font-size: 13.5px; line-height: 1.7; color: rgba(255,255,255,0.86); }
+  .today-body .t-sess { display: flex; align-items: center; gap: 8px; padding: 4px 0; }
+  .today-body .t-dot { width: 7px; height: 7px; border-radius: 999px; background: #f2c14e; flex: 0 0 7px; }
+  .switch { display: inline-flex; align-items: center; gap: 9px; margin-top: 12px; font-size: 12.5px;
+    font-weight: 800; color: #f7e6bd; cursor: pointer; }
+  .switch input { position: absolute; opacity: 0; pointer-events: none; }
+  .knob { width: 42px; height: 24px; border-radius: 999px; background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(242,193,78,0.4); position: relative; transition: background .18s ease; }
+  .knob::after { content: ''; position: absolute; top: 2px; right: 2px; width: 18px; height: 18px;
+    border-radius: 999px; background: #ffffff; transition: transform .18s ease; }
+  .switch input:checked + .knob { background: linear-gradient(90deg, #f7d98b, #f2c14e); }
+  .switch input:checked + .knob::after { transform: translateX(-18px); }
+  .hint { margin: 8px 0 0; font-size: 11.5px; line-height: 1.6; color: rgba(255,255,255,0.55); }
+
+  main { margin-top: 18px; }
   .card { display: flex; border-radius: 18px; overflow: hidden; margin-bottom: 14px;
     background: linear-gradient(180deg, rgba(255,255,255,0.085), rgba(255,255,255,0.045));
     border: 1px solid rgba(242,193,78,0.20);
@@ -57,19 +89,35 @@
   .sessions { margin-top: 8px; }
   .brk { font-size: 11.5px; font-weight: 600; color: rgba(242,193,78,0.62); text-align: center;
     padding: 7px 0; border-top: 1px solid rgba(255,255,255,0.09); }
+  .sess-row { border-top: 1px solid rgba(255,255,255,0.09); padding-bottom: 4px; }
+  .sess-row:first-child { border-top: 0; }
   .sess { display: flex; align-items: center; gap: 11px; width: 100%; padding: 11px 0; border: 0;
-    border-top: 1px solid rgba(255,255,255,0.09); background: none; font: inherit; color: inherit;
-    text-align: right; cursor: pointer; }
-  .sess:first-child { border-top: 0; }
+    background: none; font: inherit; color: inherit; text-align: right; cursor: pointer; }
   .sess:active { opacity: .7; }
   .box { flex: 0 0 24px; width: 24px; height: 24px; border: 2px solid rgba(242,193,78,0.45);
     border-radius: 8px; display: inline-flex; align-items: center; justify-content: center;
-    font-size: 14px; font-weight: 800; color: #0b1b3f;
-    transition: background .15s ease, border-color .15s ease; }
+    font-size: 14px; font-weight: 800; color: #0b1b3f; transition: background .15s ease, border-color .15s ease; }
   .text { display: flex; flex: 1 1 auto; align-items: baseline; justify-content: space-between; gap: 10px; min-width: 0; }
-  .time { font-size: 16.5px; font-weight: 900; white-space: nowrap; color: #ffffff; }
+  .time { font-size: 16px; font-weight: 900; white-space: nowrap; color: #ffffff; }
   .what { font-size: 13.5px; font-weight: 600; color: rgba(255,255,255,0.72); white-space: nowrap; }
   .sess.done .time, .sess.done .what { color: rgba(255,255,255,0.42); text-decoration: line-through; }
+
+  .line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0 0 8px 0; }
+  .mini { font: inherit; font-size: 11.5px; font-weight: 800; color: #f2c14e; background: transparent;
+    border: 1px solid rgba(242,193,78,0.35); border-radius: 999px; padding: 5px 11px; cursor: pointer; }
+  .mini:active { opacity: .7; }
+  .rem-time { font-size: 11.5px; font-weight: 800; color: rgba(255,255,255,0.72); }
+  .note-edit, .rem-edit { display: flex; gap: 8px; align-items: flex-start; padding-bottom: 9px; }
+  .note-edit textarea { flex: 1 1 auto; min-height: 54px; resize: vertical; font: inherit; font-size: 13px;
+    line-height: 1.6; color: #ffffff; background: rgba(0,0,0,0.22); border: 1px solid rgba(242,193,78,0.30);
+    border-radius: 12px; padding: 9px 11px; }
+  .note-edit textarea::placeholder { color: rgba(255,255,255,0.38); }
+  .rem-edit input[type=time] { flex: 0 0 auto; font: inherit; font-size: 13px; font-weight: 700;
+    color: #ffffff; background: rgba(0,0,0,0.22); border: 1px solid rgba(242,193,78,0.30);
+    border-radius: 12px; padding: 8px 10px; }
+  .note-text { margin: 0 0 9px; padding: 8px 11px; font-size: 12.5px; line-height: 1.7;
+    color: rgba(255,255,255,0.82); background: rgba(242,193,78,0.10);
+    border-inline-start: 3px solid rgba(242,193,78,0.6); border-radius: 8px; }
 
   .card-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 6px;
     padding-top: 9px; border-top: 1px solid rgba(255,255,255,0.09); font-size: 12px;
@@ -90,6 +138,19 @@
     text-decoration: none; cursor: pointer; }
   .btn.primary { background: linear-gradient(180deg, #f7d98b, #f2c14e); border-color: transparent; color: #0b1b3f; }
   .btn:active { opacity: .85; }
+
+  .gate { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center;
+    padding: 22px; background: rgba(6,14,32,0.86); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .gate[hidden] { display: none; }
+  .gate-box { width: 100%; max-width: 360px; border-radius: 20px; padding: 22px 18px 18px; text-align: center;
+    background: linear-gradient(180deg, #16294f, #0e1c3c); border: 1px solid rgba(242,193,78,0.35);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.45); }
+  .gate-box h2 { margin: 0; font-size: 19px; font-weight: 900; }
+  .gate-box p { margin: 8px 0 16px; font-size: 12.5px; line-height: 1.7; color: rgba(255,255,255,0.65); }
+  .gate-btn { display: block; width: 100%; margin-top: 10px; padding: 13px; border-radius: 999px;
+    border: 1.5px solid rgba(242,193,78,0.55); background: transparent; color: #f2c14e;
+    font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+  .gate-btn.pick { background: linear-gradient(180deg, #f7d98b, #f2c14e); border-color: transparent; color: #0b1b3f; }
 </style>
 </head>
 <body>
@@ -107,118 +168,488 @@
         <span class="pill gold">١٠ أيام · ٣٥ محاضرة</span>
         <span class="pill outline">١٣ – ٢٢ ديسمبر ٢٠٢٦</span>
       </div>
+      <div class="who">
+        <button type="button" class="who-btn" data-profile="samy">أحمد سامي</button>
+        <button type="button" class="who-btn" data-profile="nabil">أحمد نبيل</button>
+      </div>
       <h1>جدول مذاكرة<br>١٣ - ٢٢ ديسمبر</h1>
       <p class="sub">٣٥ محاضرة · ٧٠ ساعة مذاكرة</p>
     </header>
 
+    <div class="banner" id="banner" hidden></div>
+
+    <section class="today">
+      <div class="today-head">
+        <h2>جلسة اليوم</h2>
+        <span class="today-name" id="todayName">—</span>
+      </div>
+      <div class="today-body" id="todayBody"></div>
+      <label class="switch">
+        <input type="checkbox" id="notifyToggle">
+        <span class="knob"></span>
+        <span>تذكير الجلسات</span>
+      </label>
+      <p class="hint" id="notifyHint"></p>
+    </section>
+
     <main>
-    <section class="card">
+<section class="card" data-day="1" data-iso="2026-12-13">
       <div class="edge" style="background:#6E9BD6"></div>
       <div class="card-body">
         <div class="top">
           <div class="day">الأحد <span class="date">١٣ ديسمبر</span></div>
           <span class="chip">فسيولوجي · ٣ محاضرات</span>
         </div>
-        <div class="sessions"><button type="button" class="sess" data-id="d1s1" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الأولى</span><span class="what">محاضرة واحدة</span></span></button><div class="brk">بريك ٣٠ د</div><button type="button" class="sess" data-id="d1s2" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الثانية</span><span class="what">محاضرة واحدة</span></span></button><div class="brk">بريك ٣٠ د</div><button type="button" class="sess" data-id="d1s3" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الثالثة</span><span class="what">محاضرة واحدة</span></span></button></div>
+        <div class="sessions"><div class="sess-row" data-id="d1s1">
+          <button type="button" class="sess" data-id="d1s1" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الأولى</span><span class="what">محاضرة واحدة</span></span></button>
+          <div class="line">
+            <button type="button" class="mini note-btn" data-id="d1s1">+ ملاحظة</button>
+            <button type="button" class="mini rem-btn" data-id="d1s1">⏰ تذكير</button>
+            <span class="rem-time" data-id="d1s1" hidden></span>
+          </div>
+          <div class="note-edit" data-id="d1s1" hidden><textarea rows="2" placeholder="اكتب ملاحظتك هنا…"></textarea><button type="button" class="mini save-note" data-id="d1s1">حفظ</button></div>
+          <p class="note-text" data-id="d1s1" hidden></p>
+          <div class="rem-edit" data-id="d1s1" hidden><input type="time" class="rem-input" data-id="d1s1"><button type="button" class="mini save-rem" data-id="d1s1">حفظ</button></div>
+        </div><div class="brk">بريك ٣٠ د</div><div class="sess-row" data-id="d1s2">
+          <button type="button" class="sess" data-id="d1s2" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الثانية</span><span class="what">محاضرة واحدة</span></span></button>
+          <div class="line">
+            <button type="button" class="mini note-btn" data-id="d1s2">+ ملاحظة</button>
+            <button type="button" class="mini rem-btn" data-id="d1s2">⏰ تذكير</button>
+            <span class="rem-time" data-id="d1s2" hidden></span>
+          </div>
+          <div class="note-edit" data-id="d1s2" hidden><textarea rows="2" placeholder="اكتب ملاحظتك هنا…"></textarea><button type="button" class="mini save-note" data-id="d1s2">حفظ</button></div>
+          <p class="note-text" data-id="d1s2" hidden></p>
+          <div class="rem-edit" data-id="d1s2" hidden><input type="time" class="rem-input" data-id="d1s2"><button type="button" class="mini save-rem" data-id="d1s2">حفظ</button></div>
+        </div><div class="brk">بريك ٣٠ د</div><div class="sess-row" data-id="d1s3">
+          <button type="button" class="sess" data-id="d1s3" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الثالثة</span><span class="what">محاضرة واحدة</span></span></button>
+          <div class="line">
+            <button type="button" class="mini note-btn" data-id="d1s3">+ ملاحظة</button>
+            <button type="button" class="mini rem-btn" data-id="d1s3">⏰ تذكير</button>
+            <span class="rem-time" data-id="d1s3" hidden></span>
+          </div>
+          <div class="note-edit" data-id="d1s3" hidden><textarea rows="2" placeholder="اكتب ملاحظتك هنا…"></textarea><button type="button" class="mini save-note" data-id="d1s3">حفظ</button></div>
+          <p class="note-text" data-id="d1s3" hidden></p>
+          <div class="rem-edit" data-id="d1s3" hidden><input type="time" class="rem-input" data-id="d1s3"><button type="button" class="mini save-rem" data-id="d1s3">حفظ</button></div>
+        </div></div>
         <div class="card-foot"><span>٦ ساعات مذاكرة</span><span class="day-count" data-day="1">٠ من ٣</span></div>
       </div>
     </section>
-    <section class="card">
+<section class="card" data-day="2" data-iso="2026-12-14">
       <div class="edge" style="background:#6E9BD6"></div>
       <div class="card-body">
         <div class="top">
           <div class="day">الاتنين <span class="date">١٤ ديسمبر</span></div>
           <span class="chip">فسيولوجي · ٤ محاضرات</span>
         </div>
-        <div class="sessions"><button type="button" class="sess" data-id="d2s1" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الأولى</span><span class="what">محاضرة واحدة</span></span></button><div class="brk">بريك ٣٠ د</div><button type="button" class="sess" data-id="d2s2" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الثانية</span><span class="what">محاضرة واحدة</span></span></button><div class="brk">بريك ٣٠ د</div><button type="button" class="sess" data-id="d2s3" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الثالثة</span><span class="what">محاضرة واحدة</span></span></button><div class="brk">بريك ٣٠ د</div><button type="button" class="sess" data-id="d2s4" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الرابعة</span><span class="what">محاضرة واحدة</span></span></button></div>
+        <div class="sessions"><div class="sess-row" data-id="d2s1">
+          <button type="button" class="sess" data-id="d2s1" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الأولى</span><span class="what">محاضرة واحدة</span></span></button>
+          <div class="line">
+            <button type="button" class="mini note-btn" data-id="d2s1">+ ملاحظة</button>
+            <button type="button" class="mini rem-btn" data-id="d2s1">⏰ تذكير</button>
+            <span class="rem-time" data-id="d2s1" hidden></span>
+          </div>
+          <div class="note-edit" data-id="d2s1" hidden><textarea rows="2" placeholder="اكتب ملاحظتك هنا…"></textarea><button type="button" class="mini save-note" data-id="d2s1">حفظ</button></div>
+          <p class="note-text" data-id="d2s1" hidden></p>
+          <div class="rem-edit" data-id="d2s1" hidden><input type="time" class="rem-input" data-id="d2s1"><button type="button" class="mini save-rem" data-id="d2s1">حفظ</button></div>
+        </div><div class="brk">بريك ٣٠ د</div><div class="sess-row" data-id="d2s2">
+          <button type="button" class="sess" data-id="d2s2" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الثانية</span><span class="what">محاضرة واحدة</span></span></button>
+          <div class="line">
+            <button type="button" class="mini note-btn" data-id="d2s2">+ ملاحظة</button>
+            <button type="button" class="mini rem-btn" data-id="d2s2">⏰ تذكير</button>
+            <span class="rem-time" data-id="d2s2" hidden></span>
+          </div>
+          <div class="note-edit" data-id="d2s2" hidden><textarea rows="2" placeholder="اكتب ملاحظتك هنا…"></textarea><button type="button" class="mini save-note" data-id="d2s2">حفظ</button></div>
+          <p class="note-text" data-id="d2s2" hidden></p>
+          <div class="rem-edit" data-id="d2s2" hidden><input type="time" class="rem-input" data-id="d2s2"><button type="button" class="mini save-rem" data-id="d2s2">حفظ</button></div>
+        </div><div class="brk">بريك ٣٠ د</div><div class="sess-row" data-id="d2s3">
+          <button type="button" class="sess" data-id="d2s3" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الثالثة</span><span class="what">محاضرة واحدة</span></span></button>
+          <div class="line">
+            <button type="button" class="mini note-btn" data-id="d2s3">+ ملاحظة</button>
+            <button type="button" class="mini rem-btn" data-id="d2s3">⏰ تذكير</button>
+            <span class="rem-time" data-id="d2s3" hidden></span>
+          </div>
+          <div class="note-edit" data-id="d2s3" hidden><textarea rows="2" placeholder="اكتب ملاحظتك هنا…"></textarea><button type="button" class="mini save-note" data-id="d2s3">حفظ</button></div>
+          <p class="note-text" data-id="d2s3" hidden></p>
+          <div class="rem-edit" data-id="d2s3" hidden><input type="time" class="rem-input" data-id="d2s3"><button type="button" class="mini save-rem" data-id="d2s3">حفظ</button></div>
+        </div><div class="brk">بريك ٣٠ د</div><div class="sess-row" data-id="d2s4">
+          <button type="button" class="sess" data-id="d2s4" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الرابعة</span><span class="what">محاضرة واحدة</span></span></button>
+          <div class="line">
+            <button type="button" class="mini note-btn" data-id="d2s4">+ ملاحظة</button>
+            <button type="button" class="mini rem-btn" data-id="d2s4">⏰ تذكير</button>
+            <span class="rem-time" data-id="d2s4" hidden></span>
+          </div>
+          <div class="note-edit" data-id="d2s4" hidden><textarea rows="2" placeholder="اكتب ملاحظتك هنا…"></textarea><button type="button" class="mini save-note" data-id="d2s4">حفظ</button></div>
+          <p class="note-text" data-id="d2s4" hidden></p>
+          <div class="rem-edit" data-id="d2s4" hidden><input type="time" class="rem-input" data-id="d2s4"><button type="button" class="mini save-rem" data-id="d2s4">حفظ</button></div>
+        </div></div>
         <div class="card-foot"><span>٨ ساعات مذاكرة</span><span class="day-count" data-day="2">٠ من ٤</span></div>
       </div>
     </section>
-    <section class="card">
+<section class="card" data-day="3" data-iso="2026-12-15">
       <div class="edge" style="background:#D9A05B"></div>
       <div class="card-body">
         <div class="top">
           <div class="day">التلات <span class="date">١٥ ديسمبر</span></div>
           <span class="chip">إنتاج · ٣ محاضرات</span>
         </div>
-        <div class="sessions"><button type="button" class="sess" data-id="d3s1" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الأولى</span><span class="what">محاضرة واحدة</span></span></button><div class="brk">بريك ٣٠ د</div><button type="button" class="sess" data-id="d3s2" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الثانية</span><span class="what">محاضرة واحدة</span></span></button><div class="brk">بريك ٣٠ د</div><button type="button" class="sess" data-id="d3s3" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الثالثة</span><span class="what">محاضرة واحدة</span></span></button></div>
+        <div class="sessions"><div class="sess-row" data-id="d3s1">
+          <button type="button" class="sess" data-id="d3s1" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الأولى</span><span class="what">محاضرة واحدة</span></span></button>
+          <div class="line">
+            <button type="button" class="mini note-btn" data-id="d3s1">+ ملاحظة</button>
+            <button type="button" class="mini rem-btn" data-id="d3s1">⏰ تذكير</button>
+            <span class="rem-time" data-id="d3s1" hidden></span>
+          </div>
+          <div class="note-edit" data-id="d3s1" hidden><textarea rows="2" placeholder="اكتب ملاحظتك هنا…"></textarea><button type="button" class="mini save-note" data-id="d3s1">حفظ</button></div>
+          <p class="note-text" data-id="d3s1" hidden></p>
+          <div class="rem-edit" data-id="d3s1" hidden><input type="time" class="rem-input" data-id="d3s1"><button type="button" class="mini save-rem" data-id="d3s1">حفظ</button></div>
+        </div><div class="brk">بريك ٣٠ د</div><div class="sess-row" data-id="d3s2">
+          <button type="button" class="sess" data-id="d3s2" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الثانية</span><span class="what">محاضرة واحدة</span></span></button>
+          <div class="line">
+            <button type="button" class="mini note-btn" data-id="d3s2">+ ملاحظة</button>
+            <button type="button" class="mini rem-btn" data-id="d3s2">⏰ تذكير</button>
+            <span class="rem-time" data-id="d3s2" hidden></span>
+          </div>
+          <div class="note-edit" data-id="d3s2" hidden><textarea rows="2" placeholder="اكتب ملاحظتك هنا…"></textarea><button type="button" class="mini save-note" data-id="d3s2">حفظ</button></div>
+          <p class="note-text" data-id="d3s2" hidden></p>
+          <div class="rem-edit" data-id="d3s2" hidden><input type="time" class="rem-input" data-id="d3s2"><button type="button" class="mini save-rem" data-id="d3s2">حفظ</button></div>
+        </div><div class="brk">بريك ٣٠ د</div><div class="sess-row" data-id="d3s3">
+          <button type="button" class="sess" data-id="d3s3" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الثالثة</span><span class="what">محاضرة واحدة</span></span></button>
+          <div class="line">
+            <button type="button" class="mini note-btn" data-id="d3s3">+ ملاحظة</button>
+            <button type="button" class="mini rem-btn" data-id="d3s3">⏰ تذكير</button>
+            <span class="rem-time" data-id="d3s3" hidden></span>
+          </div>
+          <div class="note-edit" data-id="d3s3" hidden><textarea rows="2" placeholder="اكتب ملاحظتك هنا…"></textarea><button type="button" class="mini save-note" data-id="d3s3">حفظ</button></div>
+          <p class="note-text" data-id="d3s3" hidden></p>
+          <div class="rem-edit" data-id="d3s3" hidden><input type="time" class="rem-input" data-id="d3s3"><button type="button" class="mini save-rem" data-id="d3s3">حفظ</button></div>
+        </div></div>
         <div class="card-foot"><span>٦ ساعات مذاكرة</span><span class="day-count" data-day="3">٠ من ٣</span></div>
       </div>
     </section>
-    <section class="card">
+<section class="card" data-day="4" data-iso="2026-12-16">
       <div class="edge" style="background:#D9A05B"></div>
       <div class="card-body">
         <div class="top">
           <div class="day">الأربع <span class="date">١٦ ديسمبر</span></div>
           <span class="chip">إنتاج · ٤ محاضرات</span>
         </div>
-        <div class="sessions"><button type="button" class="sess" data-id="d4s1" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الأولى</span><span class="what">محاضرة واحدة</span></span></button><div class="brk">بريك ٣٠ د</div><button type="button" class="sess" data-id="d4s2" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الثانية</span><span class="what">محاضرة واحدة</span></span></button><div class="brk">بريك ٣٠ د</div><button type="button" class="sess" data-id="d4s3" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الثالثة</span><span class="what">محاضرة واحدة</span></span></button><div class="brk">بريك ٣٠ د</div><button type="button" class="sess" data-id="d4s4" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الرابعة</span><span class="what">محاضرة واحدة</span></span></button></div>
+        <div class="sessions"><div class="sess-row" data-id="d4s1">
+          <button type="button" class="sess" data-id="d4s1" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الأولى</span><span class="what">محاضرة واحدة</span></span></button>
+          <div class="line">
+            <button type="button" class="mini note-btn" data-id="d4s1">+ ملاحظة</button>
+            <button type="button" class="mini rem-btn" data-id="d4s1">⏰ تذكير</button>
+            <span class="rem-time" data-id="d4s1" hidden></span>
+          </div>
+          <div class="note-edit" data-id="d4s1" hidden><textarea rows="2" placeholder="اكتب ملاحظتك هنا…"></textarea><button type="button" class="mini save-note" data-id="d4s1">حفظ</button></div>
+          <p class="note-text" data-id="d4s1" hidden></p>
+          <div class="rem-edit" data-id="d4s1" hidden><input type="time" class="rem-input" data-id="d4s1"><button type="button" class="mini save-rem" data-id="d4s1">حفظ</button></div>
+        </div><div class="brk">بريك ٣٠ د</div><div class="sess-row" data-id="d4s2">
+          <button type="button" class="sess" data-id="d4s2" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الثانية</span><span class="what">محاضرة واحدة</span></span></button>
+          <div class="line">
+            <button type="button" class="mini note-btn" data-id="d4s2">+ ملاحظة</button>
+            <button type="button" class="mini rem-btn" data-id="d4s2">⏰ تذكير</button>
+            <span class="rem-time" data-id="d4s2" hidden></span>
+          </div>
+          <div class="note-edit" data-id="d4s2" hidden><textarea rows="2" placeholder="اكتب ملاحظتك هنا…"></textarea><button type="button" class="mini save-note" data-id="d4s2">حفظ</button></div>
+          <p class="note-text" data-id="d4s2" hidden></p>
+          <div class="rem-edit" data-id="d4s2" hidden><input type="time" class="rem-input" data-id="d4s2"><button type="button" class="mini save-rem" data-id="d4s2">حفظ</button></div>
+        </div><div class="brk">بريك ٣٠ د</div><div class="sess-row" data-id="d4s3">
+          <button type="button" class="sess" data-id="d4s3" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الثالثة</span><span class="what">محاضرة واحدة</span></span></button>
+          <div class="line">
+            <button type="button" class="mini note-btn" data-id="d4s3">+ ملاحظة</button>
+            <button type="button" class="mini rem-btn" data-id="d4s3">⏰ تذكير</button>
+            <span class="rem-time" data-id="d4s3" hidden></span>
+          </div>
+          <div class="note-edit" data-id="d4s3" hidden><textarea rows="2" placeholder="اكتب ملاحظتك هنا…"></textarea><button type="button" class="mini save-note" data-id="d4s3">حفظ</button></div>
+          <p class="note-text" data-id="d4s3" hidden></p>
+          <div class="rem-edit" data-id="d4s3" hidden><input type="time" class="rem-input" data-id="d4s3"><button type="button" class="mini save-rem" data-id="d4s3">حفظ</button></div>
+        </div><div class="brk">بريك ٣٠ د</div><div class="sess-row" data-id="d4s4">
+          <button type="button" class="sess" data-id="d4s4" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الرابعة</span><span class="what">محاضرة واحدة</span></span></button>
+          <div class="line">
+            <button type="button" class="mini note-btn" data-id="d4s4">+ ملاحظة</button>
+            <button type="button" class="mini rem-btn" data-id="d4s4">⏰ تذكير</button>
+            <span class="rem-time" data-id="d4s4" hidden></span>
+          </div>
+          <div class="note-edit" data-id="d4s4" hidden><textarea rows="2" placeholder="اكتب ملاحظتك هنا…"></textarea><button type="button" class="mini save-note" data-id="d4s4">حفظ</button></div>
+          <p class="note-text" data-id="d4s4" hidden></p>
+          <div class="rem-edit" data-id="d4s4" hidden><input type="time" class="rem-input" data-id="d4s4"><button type="button" class="mini save-rem" data-id="d4s4">حفظ</button></div>
+        </div></div>
         <div class="card-foot"><span>٨ ساعات مذاكرة</span><span class="day-count" data-day="4">٠ من ٤</span></div>
       </div>
     </section>
-    <section class="card">
+<section class="card" data-day="5" data-iso="2026-12-17">
       <div class="edge" style="background:#7FB07A"></div>
       <div class="card-body">
         <div class="top">
           <div class="day">الخميس <span class="date">١٧ ديسمبر</span></div>
           <span class="chip">سلوكيات · ٣ محاضرات</span>
         </div>
-        <div class="sessions"><button type="button" class="sess" data-id="d5s1" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الأولى</span><span class="what">محاضرة واحدة</span></span></button><div class="brk">بريك ٣٠ د</div><button type="button" class="sess" data-id="d5s2" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الثانية</span><span class="what">محاضرة واحدة</span></span></button><div class="brk">بريك ٣٠ د</div><button type="button" class="sess" data-id="d5s3" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الثالثة</span><span class="what">محاضرة واحدة</span></span></button></div>
+        <div class="sessions"><div class="sess-row" data-id="d5s1">
+          <button type="button" class="sess" data-id="d5s1" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الأولى</span><span class="what">محاضرة واحدة</span></span></button>
+          <div class="line">
+            <button type="button" class="mini note-btn" data-id="d5s1">+ ملاحظة</button>
+            <button type="button" class="mini rem-btn" data-id="d5s1">⏰ تذكير</button>
+            <span class="rem-time" data-id="d5s1" hidden></span>
+          </div>
+          <div class="note-edit" data-id="d5s1" hidden><textarea rows="2" placeholder="اكتب ملاحظتك هنا…"></textarea><button type="button" class="mini save-note" data-id="d5s1">حفظ</button></div>
+          <p class="note-text" data-id="d5s1" hidden></p>
+          <div class="rem-edit" data-id="d5s1" hidden><input type="time" class="rem-input" data-id="d5s1"><button type="button" class="mini save-rem" data-id="d5s1">حفظ</button></div>
+        </div><div class="brk">بريك ٣٠ د</div><div class="sess-row" data-id="d5s2">
+          <button type="button" class="sess" data-id="d5s2" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الثانية</span><span class="what">محاضرة واحدة</span></span></button>
+          <div class="line">
+            <button type="button" class="mini note-btn" data-id="d5s2">+ ملاحظة</button>
+            <button type="button" class="mini rem-btn" data-id="d5s2">⏰ تذكير</button>
+            <span class="rem-time" data-id="d5s2" hidden></span>
+          </div>
+          <div class="note-edit" data-id="d5s2" hidden><textarea rows="2" placeholder="اكتب ملاحظتك هنا…"></textarea><button type="button" class="mini save-note" data-id="d5s2">حفظ</button></div>
+          <p class="note-text" data-id="d5s2" hidden></p>
+          <div class="rem-edit" data-id="d5s2" hidden><input type="time" class="rem-input" data-id="d5s2"><button type="button" class="mini save-rem" data-id="d5s2">حفظ</button></div>
+        </div><div class="brk">بريك ٣٠ د</div><div class="sess-row" data-id="d5s3">
+          <button type="button" class="sess" data-id="d5s3" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الثالثة</span><span class="what">محاضرة واحدة</span></span></button>
+          <div class="line">
+            <button type="button" class="mini note-btn" data-id="d5s3">+ ملاحظة</button>
+            <button type="button" class="mini rem-btn" data-id="d5s3">⏰ تذكير</button>
+            <span class="rem-time" data-id="d5s3" hidden></span>
+          </div>
+          <div class="note-edit" data-id="d5s3" hidden><textarea rows="2" placeholder="اكتب ملاحظتك هنا…"></textarea><button type="button" class="mini save-note" data-id="d5s3">حفظ</button></div>
+          <p class="note-text" data-id="d5s3" hidden></p>
+          <div class="rem-edit" data-id="d5s3" hidden><input type="time" class="rem-input" data-id="d5s3"><button type="button" class="mini save-rem" data-id="d5s3">حفظ</button></div>
+        </div></div>
         <div class="card-foot"><span>٦ ساعات مذاكرة</span><span class="day-count" data-day="5">٠ من ٣</span></div>
       </div>
     </section>
-    <section class="card">
+<section class="card" data-day="6" data-iso="2026-12-18">
       <div class="edge" style="background:#7FB07A"></div>
       <div class="card-body">
         <div class="top">
           <div class="day">الجمعة <span class="date">١٨ ديسمبر</span></div>
           <span class="chip">سلوكيات · ٤ محاضرات</span>
         </div>
-        <div class="sessions"><button type="button" class="sess" data-id="d6s1" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الأولى</span><span class="what">محاضرة واحدة</span></span></button><div class="brk">بريك ٣٠ د</div><button type="button" class="sess" data-id="d6s2" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الثانية</span><span class="what">محاضرة واحدة</span></span></button><div class="brk">بريك ٣٠ د</div><button type="button" class="sess" data-id="d6s3" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الثالثة</span><span class="what">محاضرة واحدة</span></span></button><div class="brk">بريك ٣٠ د</div><button type="button" class="sess" data-id="d6s4" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الرابعة</span><span class="what">محاضرة واحدة</span></span></button></div>
+        <div class="sessions"><div class="sess-row" data-id="d6s1">
+          <button type="button" class="sess" data-id="d6s1" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الأولى</span><span class="what">محاضرة واحدة</span></span></button>
+          <div class="line">
+            <button type="button" class="mini note-btn" data-id="d6s1">+ ملاحظة</button>
+            <button type="button" class="mini rem-btn" data-id="d6s1">⏰ تذكير</button>
+            <span class="rem-time" data-id="d6s1" hidden></span>
+          </div>
+          <div class="note-edit" data-id="d6s1" hidden><textarea rows="2" placeholder="اكتب ملاحظتك هنا…"></textarea><button type="button" class="mini save-note" data-id="d6s1">حفظ</button></div>
+          <p class="note-text" data-id="d6s1" hidden></p>
+          <div class="rem-edit" data-id="d6s1" hidden><input type="time" class="rem-input" data-id="d6s1"><button type="button" class="mini save-rem" data-id="d6s1">حفظ</button></div>
+        </div><div class="brk">بريك ٣٠ د</div><div class="sess-row" data-id="d6s2">
+          <button type="button" class="sess" data-id="d6s2" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الثانية</span><span class="what">محاضرة واحدة</span></span></button>
+          <div class="line">
+            <button type="button" class="mini note-btn" data-id="d6s2">+ ملاحظة</button>
+            <button type="button" class="mini rem-btn" data-id="d6s2">⏰ تذكير</button>
+            <span class="rem-time" data-id="d6s2" hidden></span>
+          </div>
+          <div class="note-edit" data-id="d6s2" hidden><textarea rows="2" placeholder="اكتب ملاحظتك هنا…"></textarea><button type="button" class="mini save-note" data-id="d6s2">حفظ</button></div>
+          <p class="note-text" data-id="d6s2" hidden></p>
+          <div class="rem-edit" data-id="d6s2" hidden><input type="time" class="rem-input" data-id="d6s2"><button type="button" class="mini save-rem" data-id="d6s2">حفظ</button></div>
+        </div><div class="brk">بريك ٣٠ د</div><div class="sess-row" data-id="d6s3">
+          <button type="button" class="sess" data-id="d6s3" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الثالثة</span><span class="what">محاضرة واحدة</span></span></button>
+          <div class="line">
+            <button type="button" class="mini note-btn" data-id="d6s3">+ ملاحظة</button>
+            <button type="button" class="mini rem-btn" data-id="d6s3">⏰ تذكير</button>
+            <span class="rem-time" data-id="d6s3" hidden></span>
+          </div>
+          <div class="note-edit" data-id="d6s3" hidden><textarea rows="2" placeholder="اكتب ملاحظتك هنا…"></textarea><button type="button" class="mini save-note" data-id="d6s3">حفظ</button></div>
+          <p class="note-text" data-id="d6s3" hidden></p>
+          <div class="rem-edit" data-id="d6s3" hidden><input type="time" class="rem-input" data-id="d6s3"><button type="button" class="mini save-rem" data-id="d6s3">حفظ</button></div>
+        </div><div class="brk">بريك ٣٠ د</div><div class="sess-row" data-id="d6s4">
+          <button type="button" class="sess" data-id="d6s4" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الرابعة</span><span class="what">محاضرة واحدة</span></span></button>
+          <div class="line">
+            <button type="button" class="mini note-btn" data-id="d6s4">+ ملاحظة</button>
+            <button type="button" class="mini rem-btn" data-id="d6s4">⏰ تذكير</button>
+            <span class="rem-time" data-id="d6s4" hidden></span>
+          </div>
+          <div class="note-edit" data-id="d6s4" hidden><textarea rows="2" placeholder="اكتب ملاحظتك هنا…"></textarea><button type="button" class="mini save-note" data-id="d6s4">حفظ</button></div>
+          <p class="note-text" data-id="d6s4" hidden></p>
+          <div class="rem-edit" data-id="d6s4" hidden><input type="time" class="rem-input" data-id="d6s4"><button type="button" class="mini save-rem" data-id="d6s4">حفظ</button></div>
+        </div></div>
         <div class="card-foot"><span>٨ ساعات مذاكرة</span><span class="day-count" data-day="6">٠ من ٤</span></div>
       </div>
     </section>
-    <section class="card">
+<section class="card" data-day="7" data-iso="2026-12-19">
       <div class="edge" style="background:#A98FD1"></div>
       <div class="card-body">
         <div class="top">
           <div class="day">السبت <span class="date">١٩ ديسمبر</span></div>
           <span class="chip">بايو · ٣ محاضرات</span>
         </div>
-        <div class="sessions"><button type="button" class="sess" data-id="d7s1" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الأولى</span><span class="what">محاضرة واحدة</span></span></button><div class="brk">بريك ٣٠ د</div><button type="button" class="sess" data-id="d7s2" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الثانية</span><span class="what">محاضرة واحدة</span></span></button><div class="brk">بريك ٣٠ د</div><button type="button" class="sess" data-id="d7s3" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الثالثة</span><span class="what">محاضرة واحدة</span></span></button></div>
+        <div class="sessions"><div class="sess-row" data-id="d7s1">
+          <button type="button" class="sess" data-id="d7s1" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الأولى</span><span class="what">محاضرة واحدة</span></span></button>
+          <div class="line">
+            <button type="button" class="mini note-btn" data-id="d7s1">+ ملاحظة</button>
+            <button type="button" class="mini rem-btn" data-id="d7s1">⏰ تذكير</button>
+            <span class="rem-time" data-id="d7s1" hidden></span>
+          </div>
+          <div class="note-edit" data-id="d7s1" hidden><textarea rows="2" placeholder="اكتب ملاحظتك هنا…"></textarea><button type="button" class="mini save-note" data-id="d7s1">حفظ</button></div>
+          <p class="note-text" data-id="d7s1" hidden></p>
+          <div class="rem-edit" data-id="d7s1" hidden><input type="time" class="rem-input" data-id="d7s1"><button type="button" class="mini save-rem" data-id="d7s1">حفظ</button></div>
+        </div><div class="brk">بريك ٣٠ د</div><div class="sess-row" data-id="d7s2">
+          <button type="button" class="sess" data-id="d7s2" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الثانية</span><span class="what">محاضرة واحدة</span></span></button>
+          <div class="line">
+            <button type="button" class="mini note-btn" data-id="d7s2">+ ملاحظة</button>
+            <button type="button" class="mini rem-btn" data-id="d7s2">⏰ تذكير</button>
+            <span class="rem-time" data-id="d7s2" hidden></span>
+          </div>
+          <div class="note-edit" data-id="d7s2" hidden><textarea rows="2" placeholder="اكتب ملاحظتك هنا…"></textarea><button type="button" class="mini save-note" data-id="d7s2">حفظ</button></div>
+          <p class="note-text" data-id="d7s2" hidden></p>
+          <div class="rem-edit" data-id="d7s2" hidden><input type="time" class="rem-input" data-id="d7s2"><button type="button" class="mini save-rem" data-id="d7s2">حفظ</button></div>
+        </div><div class="brk">بريك ٣٠ د</div><div class="sess-row" data-id="d7s3">
+          <button type="button" class="sess" data-id="d7s3" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الثالثة</span><span class="what">محاضرة واحدة</span></span></button>
+          <div class="line">
+            <button type="button" class="mini note-btn" data-id="d7s3">+ ملاحظة</button>
+            <button type="button" class="mini rem-btn" data-id="d7s3">⏰ تذكير</button>
+            <span class="rem-time" data-id="d7s3" hidden></span>
+          </div>
+          <div class="note-edit" data-id="d7s3" hidden><textarea rows="2" placeholder="اكتب ملاحظتك هنا…"></textarea><button type="button" class="mini save-note" data-id="d7s3">حفظ</button></div>
+          <p class="note-text" data-id="d7s3" hidden></p>
+          <div class="rem-edit" data-id="d7s3" hidden><input type="time" class="rem-input" data-id="d7s3"><button type="button" class="mini save-rem" data-id="d7s3">حفظ</button></div>
+        </div></div>
         <div class="card-foot"><span>٦ ساعات مذاكرة</span><span class="day-count" data-day="7">٠ من ٣</span></div>
       </div>
     </section>
-    <section class="card">
+<section class="card" data-day="8" data-iso="2026-12-20">
       <div class="edge" style="background:#A98FD1"></div>
       <div class="card-body">
         <div class="top">
           <div class="day">الأحد <span class="date">٢٠ ديسمبر</span></div>
           <span class="chip">بايو · ٤ محاضرات</span>
         </div>
-        <div class="sessions"><button type="button" class="sess" data-id="d8s1" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الأولى</span><span class="what">محاضرة واحدة</span></span></button><div class="brk">بريك ٣٠ د</div><button type="button" class="sess" data-id="d8s2" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الثانية</span><span class="what">محاضرة واحدة</span></span></button><div class="brk">بريك ٣٠ د</div><button type="button" class="sess" data-id="d8s3" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الثالثة</span><span class="what">محاضرة واحدة</span></span></button><div class="brk">بريك ٣٠ د</div><button type="button" class="sess" data-id="d8s4" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الرابعة</span><span class="what">محاضرة واحدة</span></span></button></div>
+        <div class="sessions"><div class="sess-row" data-id="d8s1">
+          <button type="button" class="sess" data-id="d8s1" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الأولى</span><span class="what">محاضرة واحدة</span></span></button>
+          <div class="line">
+            <button type="button" class="mini note-btn" data-id="d8s1">+ ملاحظة</button>
+            <button type="button" class="mini rem-btn" data-id="d8s1">⏰ تذكير</button>
+            <span class="rem-time" data-id="d8s1" hidden></span>
+          </div>
+          <div class="note-edit" data-id="d8s1" hidden><textarea rows="2" placeholder="اكتب ملاحظتك هنا…"></textarea><button type="button" class="mini save-note" data-id="d8s1">حفظ</button></div>
+          <p class="note-text" data-id="d8s1" hidden></p>
+          <div class="rem-edit" data-id="d8s1" hidden><input type="time" class="rem-input" data-id="d8s1"><button type="button" class="mini save-rem" data-id="d8s1">حفظ</button></div>
+        </div><div class="brk">بريك ٣٠ د</div><div class="sess-row" data-id="d8s2">
+          <button type="button" class="sess" data-id="d8s2" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الثانية</span><span class="what">محاضرة واحدة</span></span></button>
+          <div class="line">
+            <button type="button" class="mini note-btn" data-id="d8s2">+ ملاحظة</button>
+            <button type="button" class="mini rem-btn" data-id="d8s2">⏰ تذكير</button>
+            <span class="rem-time" data-id="d8s2" hidden></span>
+          </div>
+          <div class="note-edit" data-id="d8s2" hidden><textarea rows="2" placeholder="اكتب ملاحظتك هنا…"></textarea><button type="button" class="mini save-note" data-id="d8s2">حفظ</button></div>
+          <p class="note-text" data-id="d8s2" hidden></p>
+          <div class="rem-edit" data-id="d8s2" hidden><input type="time" class="rem-input" data-id="d8s2"><button type="button" class="mini save-rem" data-id="d8s2">حفظ</button></div>
+        </div><div class="brk">بريك ٣٠ د</div><div class="sess-row" data-id="d8s3">
+          <button type="button" class="sess" data-id="d8s3" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الثالثة</span><span class="what">محاضرة واحدة</span></span></button>
+          <div class="line">
+            <button type="button" class="mini note-btn" data-id="d8s3">+ ملاحظة</button>
+            <button type="button" class="mini rem-btn" data-id="d8s3">⏰ تذكير</button>
+            <span class="rem-time" data-id="d8s3" hidden></span>
+          </div>
+          <div class="note-edit" data-id="d8s3" hidden><textarea rows="2" placeholder="اكتب ملاحظتك هنا…"></textarea><button type="button" class="mini save-note" data-id="d8s3">حفظ</button></div>
+          <p class="note-text" data-id="d8s3" hidden></p>
+          <div class="rem-edit" data-id="d8s3" hidden><input type="time" class="rem-input" data-id="d8s3"><button type="button" class="mini save-rem" data-id="d8s3">حفظ</button></div>
+        </div><div class="brk">بريك ٣٠ د</div><div class="sess-row" data-id="d8s4">
+          <button type="button" class="sess" data-id="d8s4" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الرابعة</span><span class="what">محاضرة واحدة</span></span></button>
+          <div class="line">
+            <button type="button" class="mini note-btn" data-id="d8s4">+ ملاحظة</button>
+            <button type="button" class="mini rem-btn" data-id="d8s4">⏰ تذكير</button>
+            <span class="rem-time" data-id="d8s4" hidden></span>
+          </div>
+          <div class="note-edit" data-id="d8s4" hidden><textarea rows="2" placeholder="اكتب ملاحظتك هنا…"></textarea><button type="button" class="mini save-note" data-id="d8s4">حفظ</button></div>
+          <p class="note-text" data-id="d8s4" hidden></p>
+          <div class="rem-edit" data-id="d8s4" hidden><input type="time" class="rem-input" data-id="d8s4"><button type="button" class="mini save-rem" data-id="d8s4">حفظ</button></div>
+        </div></div>
         <div class="card-foot"><span>٨ ساعات مذاكرة</span><span class="day-count" data-day="8">٠ من ٤</span></div>
       </div>
     </section>
-    <section class="card">
+<section class="card" data-day="9" data-iso="2026-12-21">
       <div class="edge" style="background:#D98A9B"></div>
       <div class="card-body">
         <div class="top">
           <div class="day">الاتنين <span class="date">٢١ ديسمبر</span></div>
           <span class="chip">إقتصاد · ٣ محاضرات</span>
         </div>
-        <div class="sessions"><button type="button" class="sess" data-id="d9s1" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الأولى</span><span class="what">محاضرة واحدة</span></span></button><div class="brk">بريك ٣٠ د</div><button type="button" class="sess" data-id="d9s2" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الثانية</span><span class="what">محاضرة واحدة</span></span></button><div class="brk">بريك ٣٠ د</div><button type="button" class="sess" data-id="d9s3" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الثالثة</span><span class="what">محاضرة واحدة</span></span></button></div>
+        <div class="sessions"><div class="sess-row" data-id="d9s1">
+          <button type="button" class="sess" data-id="d9s1" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الأولى</span><span class="what">محاضرة واحدة</span></span></button>
+          <div class="line">
+            <button type="button" class="mini note-btn" data-id="d9s1">+ ملاحظة</button>
+            <button type="button" class="mini rem-btn" data-id="d9s1">⏰ تذكير</button>
+            <span class="rem-time" data-id="d9s1" hidden></span>
+          </div>
+          <div class="note-edit" data-id="d9s1" hidden><textarea rows="2" placeholder="اكتب ملاحظتك هنا…"></textarea><button type="button" class="mini save-note" data-id="d9s1">حفظ</button></div>
+          <p class="note-text" data-id="d9s1" hidden></p>
+          <div class="rem-edit" data-id="d9s1" hidden><input type="time" class="rem-input" data-id="d9s1"><button type="button" class="mini save-rem" data-id="d9s1">حفظ</button></div>
+        </div><div class="brk">بريك ٣٠ د</div><div class="sess-row" data-id="d9s2">
+          <button type="button" class="sess" data-id="d9s2" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الثانية</span><span class="what">محاضرة واحدة</span></span></button>
+          <div class="line">
+            <button type="button" class="mini note-btn" data-id="d9s2">+ ملاحظة</button>
+            <button type="button" class="mini rem-btn" data-id="d9s2">⏰ تذكير</button>
+            <span class="rem-time" data-id="d9s2" hidden></span>
+          </div>
+          <div class="note-edit" data-id="d9s2" hidden><textarea rows="2" placeholder="اكتب ملاحظتك هنا…"></textarea><button type="button" class="mini save-note" data-id="d9s2">حفظ</button></div>
+          <p class="note-text" data-id="d9s2" hidden></p>
+          <div class="rem-edit" data-id="d9s2" hidden><input type="time" class="rem-input" data-id="d9s2"><button type="button" class="mini save-rem" data-id="d9s2">حفظ</button></div>
+        </div><div class="brk">بريك ٣٠ د</div><div class="sess-row" data-id="d9s3">
+          <button type="button" class="sess" data-id="d9s3" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الثالثة</span><span class="what">محاضرة واحدة</span></span></button>
+          <div class="line">
+            <button type="button" class="mini note-btn" data-id="d9s3">+ ملاحظة</button>
+            <button type="button" class="mini rem-btn" data-id="d9s3">⏰ تذكير</button>
+            <span class="rem-time" data-id="d9s3" hidden></span>
+          </div>
+          <div class="note-edit" data-id="d9s3" hidden><textarea rows="2" placeholder="اكتب ملاحظتك هنا…"></textarea><button type="button" class="mini save-note" data-id="d9s3">حفظ</button></div>
+          <p class="note-text" data-id="d9s3" hidden></p>
+          <div class="rem-edit" data-id="d9s3" hidden><input type="time" class="rem-input" data-id="d9s3"><button type="button" class="mini save-rem" data-id="d9s3">حفظ</button></div>
+        </div></div>
         <div class="card-foot"><span>٦ ساعات مذاكرة</span><span class="day-count" data-day="9">٠ من ٣</span></div>
       </div>
     </section>
-    <section class="card">
+<section class="card" data-day="10" data-iso="2026-12-22">
       <div class="edge" style="background:#D98A9B"></div>
       <div class="card-body">
         <div class="top">
           <div class="day">التلات <span class="date">٢٢ ديسمبر</span></div>
           <span class="chip">إقتصاد · ٤ محاضرات</span>
         </div>
-        <div class="sessions"><button type="button" class="sess" data-id="d10s1" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الأولى</span><span class="what">محاضرة واحدة</span></span></button><div class="brk">بريك ٣٠ د</div><button type="button" class="sess" data-id="d10s2" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الثانية</span><span class="what">محاضرة واحدة</span></span></button><div class="brk">بريك ٣٠ د</div><button type="button" class="sess" data-id="d10s3" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الثالثة</span><span class="what">محاضرة واحدة</span></span></button><div class="brk">بريك ٣٠ د</div><button type="button" class="sess" data-id="d10s4" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الرابعة</span><span class="what">محاضرة واحدة</span></span></button></div>
+        <div class="sessions"><div class="sess-row" data-id="d10s1">
+          <button type="button" class="sess" data-id="d10s1" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الأولى</span><span class="what">محاضرة واحدة</span></span></button>
+          <div class="line">
+            <button type="button" class="mini note-btn" data-id="d10s1">+ ملاحظة</button>
+            <button type="button" class="mini rem-btn" data-id="d10s1">⏰ تذكير</button>
+            <span class="rem-time" data-id="d10s1" hidden></span>
+          </div>
+          <div class="note-edit" data-id="d10s1" hidden><textarea rows="2" placeholder="اكتب ملاحظتك هنا…"></textarea><button type="button" class="mini save-note" data-id="d10s1">حفظ</button></div>
+          <p class="note-text" data-id="d10s1" hidden></p>
+          <div class="rem-edit" data-id="d10s1" hidden><input type="time" class="rem-input" data-id="d10s1"><button type="button" class="mini save-rem" data-id="d10s1">حفظ</button></div>
+        </div><div class="brk">بريك ٣٠ د</div><div class="sess-row" data-id="d10s2">
+          <button type="button" class="sess" data-id="d10s2" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الثانية</span><span class="what">محاضرة واحدة</span></span></button>
+          <div class="line">
+            <button type="button" class="mini note-btn" data-id="d10s2">+ ملاحظة</button>
+            <button type="button" class="mini rem-btn" data-id="d10s2">⏰ تذكير</button>
+            <span class="rem-time" data-id="d10s2" hidden></span>
+          </div>
+          <div class="note-edit" data-id="d10s2" hidden><textarea rows="2" placeholder="اكتب ملاحظتك هنا…"></textarea><button type="button" class="mini save-note" data-id="d10s2">حفظ</button></div>
+          <p class="note-text" data-id="d10s2" hidden></p>
+          <div class="rem-edit" data-id="d10s2" hidden><input type="time" class="rem-input" data-id="d10s2"><button type="button" class="mini save-rem" data-id="d10s2">حفظ</button></div>
+        </div><div class="brk">بريك ٣٠ د</div><div class="sess-row" data-id="d10s3">
+          <button type="button" class="sess" data-id="d10s3" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الثالثة</span><span class="what">محاضرة واحدة</span></span></button>
+          <div class="line">
+            <button type="button" class="mini note-btn" data-id="d10s3">+ ملاحظة</button>
+            <button type="button" class="mini rem-btn" data-id="d10s3">⏰ تذكير</button>
+            <span class="rem-time" data-id="d10s3" hidden></span>
+          </div>
+          <div class="note-edit" data-id="d10s3" hidden><textarea rows="2" placeholder="اكتب ملاحظتك هنا…"></textarea><button type="button" class="mini save-note" data-id="d10s3">حفظ</button></div>
+          <p class="note-text" data-id="d10s3" hidden></p>
+          <div class="rem-edit" data-id="d10s3" hidden><input type="time" class="rem-input" data-id="d10s3"><button type="button" class="mini save-rem" data-id="d10s3">حفظ</button></div>
+        </div><div class="brk">بريك ٣٠ د</div><div class="sess-row" data-id="d10s4">
+          <button type="button" class="sess" data-id="d10s4" data-lectures="1" aria-pressed="false"><span class="box"></span><span class="text"><span class="time">الجلسة الرابعة</span><span class="what">محاضرة واحدة</span></span></button>
+          <div class="line">
+            <button type="button" class="mini note-btn" data-id="d10s4">+ ملاحظة</button>
+            <button type="button" class="mini rem-btn" data-id="d10s4">⏰ تذكير</button>
+            <span class="rem-time" data-id="d10s4" hidden></span>
+          </div>
+          <div class="note-edit" data-id="d10s4" hidden><textarea rows="2" placeholder="اكتب ملاحظتك هنا…"></textarea><button type="button" class="mini save-note" data-id="d10s4">حفظ</button></div>
+          <p class="note-text" data-id="d10s4" hidden></p>
+          <div class="rem-edit" data-id="d10s4" hidden><input type="time" class="rem-input" data-id="d10s4"><button type="button" class="mini save-rem" data-id="d10s4">حفظ</button></div>
+        </div></div>
         <div class="card-foot"><span>٨ ساعات مذاكرة</span><span class="day-count" data-day="10">٠ من ٤</span></div>
       </div>
     </section>
@@ -226,73 +657,365 @@
 
     <footer class="foot">
       <div class="legend"><span class="key"><i style="background:#6E9BD6"></i>فسيولوجي</span><span class="key"><i style="background:#D9A05B"></i>إنتاج</span><span class="key"><i style="background:#7FB07A"></i>سلوكيات</span><span class="key"><i style="background:#A98FD1"></i>بايو</span><span class="key"><i style="background:#D98A9B"></i>إقتصاد</span></div>
-      <p class="note">علّم على كل جلسة خلصتها عشان تعرف وصلت لفين.</p>
+      <p class="note">علّم على كل جلسة خلصتها عشان تعرف وصلت لفين. كل اسم ليه تقديمه وملاحظاته لوحده.</p>
       <div class="actions">
         <a class="btn primary" href="Study-Schedule-13-22-Dec.xlsx" download>نزّل الجدول Excel</a>
-        <button type="button" class="btn" id="reset">مسح كل التقدم</button>
+        <button type="button" class="btn" id="reset">مسح تقدم الاسم الحالي</button>
       </div>
     </footer>
   </div>
 
+  <div class="gate" id="gate" hidden>
+    <div class="gate-box">
+      <h2>انت مين؟</h2>
+      <p>اختار اسمك عشان التقدم والملاحظات والتذكيرات تتحفظ لوحدك على الجهاز ده.</p>
+      <button type="button" class="gate-btn pick" data-profile="samy">أحمد سامي</button>
+      <button type="button" class="gate-btn pick" data-profile="nabil">أحمد نبيل</button>
+    </div>
+  </div>
+
 <script>
 (function () {
-  var KEY = 'ahmed-study-13-22-dec-2026';
   var TOTAL = 35;
-  var AR = '٠١٢٣٤٥٦٧٨٩';
-  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[Number(d)]; }); }
-  function read() {
-    try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; }
-  }
-  function write(state) {
-    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
-  }
-  var state = read();
-  var buttons = Array.prototype.slice.call(document.querySelectorAll('.sess'));
+  var ARD = '٠١٢٣٤٥٦٧٨٩';
+  var PROFILE_KEY = 'ahmed-study:profile';
+  var NOTIFY_KEY = 'ahmed-study:notify';
+  var NAMES = { samy: 'أحمد سامي', nabil: 'أحمد نبيل' };
 
+  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return ARD[Number(d)]; }); }
+  function sKey(p) { return 'ahmed-study:v2:' + p; }
+  function load(p) {
+    var s = {};
+    try { s = JSON.parse(localStorage.getItem(sKey(p)) || '{}'); } catch (e) { s = {}; }
+    s.ticks = s.ticks || {}; s.notes = s.notes || {}; s.remind = s.remind || {};
+    return s;
+  }
+  function save(p, s) { try { localStorage.setItem(sKey(p), JSON.stringify(s)); } catch (e) {} }
+
+  var profile = null;
+  try { profile = localStorage.getItem(PROFILE_KEY); } catch (e) {}
+  if (profile !== 'samy' && profile !== 'nabil') profile = null;
+
+  var state = profile ? load(profile) : { ticks: {}, notes: {}, remind: {} };
+  var notifyOn = false;
+  try { notifyOn = localStorage.getItem(NOTIFY_KEY) === '1'; } catch (e) {}
+
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('.sess'));
+  var timers = [];
+
+  function persist() { if (profile) save(profile, state); }
+
+  // ---------- render ----------
   function render() {
-    var doneLectures = 0;
-    var perDay = {};
+    var done = 0, perDay = {};
     buttons.forEach(function (btn) {
       var id = btn.getAttribute('data-id');
       var day = id.split('s')[0];
-      var isDone = !!state[id];
+      var isDone = !!state.ticks[id];
       btn.classList.toggle('done', isDone);
       btn.setAttribute('aria-pressed', isDone ? 'true' : 'false');
-      btn.querySelector('.box').textContent = isDone ? '✓' : '';
-      btn.querySelector('.box').style.background = isDone ? getComputedStyle(btn.closest('.card').querySelector('.edge')).backgroundColor : 'transparent';
-      btn.querySelector('.box').style.borderColor = isDone ? btn.querySelector('.box').style.background : 'rgba(242,193,78,0.45)';
-      if (isDone) {
-        doneLectures += Number(btn.getAttribute('data-lectures'));
-        perDay[day] = (perDay[day] || 0) + 1;
-      }
+      var box = btn.querySelector('.box');
+      box.textContent = isDone ? '✓' : '';
+      box.style.background = isDone ? getComputedStyle(btn.closest('.card').querySelector('.edge')).backgroundColor : 'transparent';
+      box.style.borderColor = isDone ? box.style.background : 'rgba(242,193,78,0.45)';
+      if (isDone) { done += 1; perDay[day] = (perDay[day] || 0) + 1; }
     });
-    document.getElementById('count').textContent = ar(doneLectures);
-    document.getElementById('pct').textContent = ar(Math.round((doneLectures / TOTAL) * 100)) + '٪';
-    document.getElementById('fill').style.width = ((doneLectures / TOTAL) * 100) + '%';
+    document.getElementById('count').textContent = ar(done);
+    document.getElementById('pct').textContent = ar(Math.round((done / TOTAL) * 100)) + '٪';
+    document.getElementById('fill').style.width = ((done / TOTAL) * 100) + '%';
     Array.prototype.forEach.call(document.querySelectorAll('.day-count'), function (el) {
       var day = 'd' + el.getAttribute('data-day');
-      var total = document.querySelectorAll('[data-id^="' + day + 's"]').length;
+      var total = document.querySelectorAll('[data-id^="' + day + 's"].sess').length;
       el.textContent = ar(perDay[day] || 0) + ' من ' + ar(total);
+    });
+
+    // notes
+    Array.prototype.forEach.call(document.querySelectorAll('.note-text'), function (p) {
+      var id = p.getAttribute('data-id');
+      var text = state.notes[id];
+      if (text) { p.textContent = text; p.hidden = false; } else { p.textContent = ''; p.hidden = true; }
+      var btn = document.querySelector('.note-btn[data-id="' + id + '"]');
+      if (btn) btn.textContent = text ? 'تعديل الملاحظة' : '+ ملاحظة';
+    });
+
+    // reminder times
+    Array.prototype.forEach.call(document.querySelectorAll('.rem-time'), function (s) {
+      var id = s.getAttribute('data-id');
+      var t = state.remind[id];
+      if (t) { s.textContent = '⏰ ' + prettyTime(t); s.hidden = false; } else { s.textContent = ''; s.hidden = true; }
+    });
+
+    document.querySelectorAll('.who-btn').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-profile') === profile);
+    });
+    var nameEl = document.getElementById('todayName');
+    if (nameEl) nameEl.textContent = profile ? NAMES[profile] : '—';
+    renderToday();
+    renderBanner();
+    scheduleReminders();
+  }
+
+  function prettyTime(t) {
+    var parts = t.split(':'), h = Number(parts[0]), m = parts[1];
+    var suffix = h < 12 ? 'ص' : 'م';
+    var hh = h % 12; if (hh === 0) hh = 12;
+    return ar(hh) + ':' + ar(m) + ' ' + suffix;
+  }
+
+  // ---------- today ----------
+  function todayISO() {
+    var q = new URLSearchParams(location.search).get('today');
+    if (q && /^\d{4}-\d{2}-\d{2}$/.test(q)) return q;
+    var d = new Date();
+    var mm = String(d.getMonth() + 1).padStart(2, '0');
+    var dd = String(d.getDate()).padStart(2, '0');
+    return d.getFullYear() + '-' + mm + '-' + dd;
+  }
+
+  function cardFor(iso) {
+    return document.querySelector('.card[data-iso="' + iso + '"]');
+  }
+
+  function renderToday() {
+    var body = document.getElementById('todayBody');
+    if (!body) return;
+    var iso = todayISO();
+    var card = cardFor(iso);
+    if (card) {
+      var day = card.querySelector('.day').childNodes[0].textContent.trim();
+      var date = card.querySelector('.day .date').textContent.trim();
+      var chip = card.querySelector('.chip').textContent.trim();
+      var rows = Array.prototype.slice.call(card.querySelectorAll('.sess')).map(function (b) {
+        var id = b.getAttribute('data-id');
+        var name = b.querySelector('.time').textContent;
+        var done = !!state.ticks[id];
+        var rem = state.remind[id] ? ' · ⏰ ' + prettyTime(state.remind[id]) : '';
+        return '<div class="t-sess"><span class="t-dot" style="opacity:' + (done ? '1' : '.35') + '"></span><span>' +
+          name + (done ? ' — خلصتها' : '') + rem + '</span></div>';
+      }).join('');
+      body.innerHTML = '<b>' + day + ' ' + date + '</b> · ' + chip + rows;
+    } else {
+      var first = document.querySelector('.card[data-iso]');
+      var lastIso = document.querySelectorAll('.card[data-iso]');
+      var last = lastIso[lastIso.length - 1].getAttribute('data-iso');
+      if (iso < first.getAttribute('data-iso')) {
+        var fday = first.querySelector('.day').childNodes[0].textContent.trim();
+        var fdate = first.querySelector('.day .date').textContent.trim();
+        body.innerHTML = 'الجدول لسه ما بدأش. أول يوم <b>' + fday + ' ' + fdate + '</b> — ٣ جلسات · فسيولوجي.';
+      } else if (iso > last) {
+        body.innerHTML = 'الجدول خلص. بالتوفيق في الامتحانات 🤍';
+      } else {
+        body.innerHTML = 'مفيش جلسات النهارده.';
+      }
+    }
+  }
+
+  // ---------- banner + notifications ----------
+  function renderBanner() {
+    var b = document.getElementById('banner');
+    if (!b) return;
+    var iso = todayISO();
+    var card = cardFor(iso);
+    var msg = '';
+    if (card) {
+      var pending = Array.prototype.slice.call(card.querySelectorAll('.sess')).filter(function (x) {
+        return !state.ticks[x.getAttribute('data-id')];
+      });
+      if (pending.length) {
+        var chip = card.querySelector('.chip').textContent.trim();
+        msg = 'عندك <b>' + ar(pending.length) + '</b> جلسات النهارده في ' + chip + '. ';
+        var nextRem = nextReminderToday();
+        if (nextRem) msg += 'أقرب تذكير <b>' + prettyTime(nextRem.time) + '</b> على ' + nextRem.name + '.';
+      }
+    }
+    if (notifyOn && !notifySupported()) {
+      msg += (msg ? '<br>' : '') + 'الإشعارات مش متاحة على المتصفح ده، فهنفضل نفكّرك ببانر زي ده والصفحة مفتوحة.';
+    }
+    if (!msg) { b.hidden = true; b.innerHTML = ''; return; }
+    b.innerHTML = msg;
+    b.hidden = false;
+  }
+
+  function notifySupported() {
+    return ('Notification' in window);
+  }
+
+  function nextReminderToday() {
+    var iso = todayISO();
+    var card = cardFor(iso);
+    if (!card) return null;
+    var now = new Date();
+    var best = null;
+    Array.prototype.forEach.call(card.querySelectorAll('.sess'), function (b) {
+      var id = b.getAttribute('data-id');
+      var t = state.remind[id];
+      if (!t || state.ticks[id]) return;
+      var parts = t.split(':');
+      var when = new Date(now.getFullYear(), now.getMonth(), now.getDate(), Number(parts[0]), Number(parts[1]), 0, 0);
+      if (when <= now) return;
+      if (!best || when < best.when) best = { when: when, time: t, name: b.querySelector('.time').textContent };
+    });
+    return best;
+  }
+
+  function scheduleReminders() {
+    timers.forEach(clearTimeout); timers = [];
+    if (!notifyOn) return;
+    var iso = todayISO();
+    var card = cardFor(iso);
+    if (!card) return;
+    var now = new Date();
+    Array.prototype.forEach.call(card.querySelectorAll('.sess'), function (b) {
+      var id = b.getAttribute('data-id');
+      var t = state.remind[id];
+      if (!t || state.ticks[id]) return;
+      var parts = t.split(':');
+      var when = new Date(now.getFullYear(), now.getMonth(), now.getDate(), Number(parts[0]), Number(parts[1]), 0, 0);
+      var delay = when - now;
+      if (delay <= 0 || delay > 6 * 3600 * 1000) return;
+      var name = b.querySelector('.time').textContent;
+      timers.push(setTimeout(function () { fire(name, id); }, delay));
     });
   }
 
+  function fire(name, id) {
+    var body = 'وقت ' + name + ' في جدول المذاكرة.';
+    if (notifySupported() && Notification.permission === 'granted') {
+      try { new Notification('وقت المذاكرة', { body: body, tag: id }); return; } catch (e) {}
+    }
+    var b = document.getElementById('banner');
+    if (b) { b.innerHTML = '<b>⏰ ' + name + '</b> — ' + body; b.hidden = false; }
+  }
+
+  function setNotifySwitch() {
+    var sw = document.getElementById('notifyToggle');
+    if (sw) sw.checked = !!notifyOn;
+    var hint = document.getElementById('notifyHint');
+    if (!hint) return;
+    if (!notifySupported()) {
+      hint.textContent = 'المتصفح ده مش بيدعم الإشعارات، هنستخدم بانر جوه الصفحة.';
+    } else if (Notification.permission === 'denied') {
+      hint.textContent = 'الإشعارات متقفلة من إعدادات المتصفح. هنفضل نفكّرك ببانر جوه الصفحة.';
+    } else if (notifyOn) {
+      hint.textContent = 'التذكير شغال. الإشعار بيوصل والصفحة مفتوحة، ولو مقفول بيظهر بانر هنا.';
+    } else {
+      hint.textContent = 'شغّل التذكير عشان يوصلك إشعار قبل كل جلسة.';
+    }
+  }
+
+  function enableNotify(checked) {
+    if (!checked) {
+      notifyOn = false;
+      try { localStorage.setItem(NOTIFY_KEY, '0'); } catch (e) {}
+      setNotifySwitch(); renderBanner(); scheduleReminders();
+      return;
+    }
+    if (!notifySupported()) {
+      notifyOn = true;
+      try { localStorage.setItem(NOTIFY_KEY, '1'); } catch (e) {}
+      setNotifySwitch(); renderBanner(); scheduleReminders();
+      return;
+    }
+    var done = function (perm) {
+      notifyOn = perm === 'granted';
+      try { localStorage.setItem(NOTIFY_KEY, notifyOn ? '1' : '0'); } catch (e) {}
+      setNotifySwitch(); renderBanner(); scheduleReminders();
+    };
+    try {
+      var p = Notification.requestPermission(done);
+      if (p && p.then) p.then(done).catch(function () { done('denied'); });
+    } catch (e) { done('denied'); }
+  }
+
+  // ---------- wire up ----------
   buttons.forEach(function (btn) {
     btn.addEventListener('click', function () {
       var id = btn.getAttribute('data-id');
-      if (state[id]) { delete state[id]; } else { state[id] = true; }
-      write(state);
+      if (state.ticks[id]) delete state.ticks[id]; else state.ticks[id] = true;
+      persist(); render();
+    });
+  });
+
+  document.querySelectorAll('.note-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var id = b.getAttribute('data-id');
+      var ed = document.querySelector('.note-edit[data-id="' + id + '"]');
+      var ta = ed.querySelector('textarea');
+      if (ed.hidden) { ed.hidden = false; ta.value = state.notes[id] || ''; ta.focus(); }
+      else { ed.hidden = true; }
+    });
+  });
+
+  document.querySelectorAll('.save-note').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var id = b.getAttribute('data-id');
+      var ed = document.querySelector('.note-edit[data-id="' + id + '"]');
+      var ta = ed.querySelector('textarea');
+      var text = ta.value.trim();
+      if (text) state.notes[id] = text; else delete state.notes[id];
+      persist(); ed.hidden = true; render();
+    });
+  });
+
+  document.querySelectorAll('.rem-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var id = b.getAttribute('data-id');
+      var ed = document.querySelector('.rem-edit[data-id="' + id + '"]');
+      var inp = ed.querySelector('input');
+      if (ed.hidden) { ed.hidden = false; inp.value = state.remind[id] || ''; inp.focus(); }
+      else { ed.hidden = true; }
+    });
+  });
+
+  document.querySelectorAll('.save-rem').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var id = b.getAttribute('data-id');
+      var ed = document.querySelector('.rem-edit[data-id="' + id + '"]');
+      var v = ed.querySelector('input').value;
+      if (v) state.remind[id] = v; else delete state.remind[id];
+      persist(); ed.hidden = true; render();
+    });
+  });
+
+  document.querySelectorAll('.who-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var p = b.getAttribute('data-profile');
+      if (p === profile) return;
+      profile = p;
+      try { localStorage.setItem(PROFILE_KEY, p); } catch (e) {}
+      state = load(p);
+      document.querySelectorAll('.note-edit, .rem-edit').forEach(function (e) { e.hidden = true; });
       render();
     });
   });
 
-  document.getElementById('reset').addEventListener('click', function () {
-    if (!window.confirm('تمسح كل علامات التقدم؟')) { return; }
-    state = {};
-    write(state);
-    render();
+  var gate = document.getElementById('gate');
+  document.querySelectorAll('.gate-btn.pick').forEach(function (b) {
+    b.addEventListener('click', function () {
+      profile = b.getAttribute('data-profile');
+      try { localStorage.setItem(PROFILE_KEY, profile); } catch (e) {}
+      state = load(profile);
+      gate.hidden = true;
+      render();
+    });
   });
 
+  var sw = document.getElementById('notifyToggle');
+  if (sw) sw.addEventListener('change', function () { enableNotify(sw.checked); });
+
+  var reset = document.getElementById('reset');
+  if (reset) reset.addEventListener('click', function () {
+    if (!profile) return;
+    if (confirm('تمسح كل التقدم والملاحظات لـ' + NAMES[profile] + '؟')) {
+      state = { ticks: {}, notes: {}, remind: {} };
+      persist(); render();
+    }
+  });
+
+  if (!profile) { gate.hidden = false; }
+  setNotifySwitch();
   render();
+  setInterval(function () { renderBanner(); }, 60000);
 })();
 </script>
 </body>
