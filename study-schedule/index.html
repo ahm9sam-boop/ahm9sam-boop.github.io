@@ -1211,9 +1211,13 @@
     var line = document.getElementById('otherLine');
     var txt = document.getElementById('otherText');
     if (!line || !txt) return;
+    if (!DB) { line.hidden = true; return; }
     var otherKey = OTHER[profile];
-    if (!DB || !remote || !remote[otherKey]) { line.hidden = true; return; }
-    txt.textContent = NAMES[otherKey] + ': ' + ar(countDone(remote[otherKey])) + ' من ' + ar(TOTAL) + ' محاضرة';
+    var hasOther = !!(remote && remote[otherKey]);
+    if (hasOther) {
+      txt.textContent = NAMES[otherKey] + ': ' + ar(countDone(remote[otherKey])) + ' من ' + ar(TOTAL) + ' محاضرة';
+    }
+    txt.hidden = !hasOther;
     line.hidden = false;
   }
 
@@ -1252,6 +1256,8 @@
           state.updated = mine.updated;
           persist();
           render();
+        } else if (profile && (!mine || !mine.updated || (state.updated || 0) > mine.updated)) {
+          queuePush();
         }
         renderOther();
       })
